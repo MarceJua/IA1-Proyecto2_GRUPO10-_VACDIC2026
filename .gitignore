@@ -1,0 +1,28 @@
+# Entorno y credenciales (NUNCA subir al repo - penalización -10 pts)
+.env
+*.env
+!.env.example
+*credentials*.json
+*service-account*.json
+token.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Node / TypeScript
+node_modules/
+dist/
+
+# Go
+*.exe
+*.out
+
+# Datos locales pesados / índices generados
+servidores/soporte/indice_vectorial/
+*.log
+.DS_Store

@@ -1,0 +1,22 @@
+name: CI - Robotin P2
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  ci-base:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Verificar estructura y ausencia de archivos .env
+        run: |
+          if find . -name ".env" -not -path "./.git/*" | grep -q .; then
+            echo "ERROR: Se detectó un archivo .env en el repositorio"
+            exit 1
+          fi
+          echo "Estructura y seguridad básica verificadas."
