@@ -1,0 +1,125 @@
+cliente_id,nombre,genero,fecha_nacimiento,correo,municipio,afiliado_lealtad,fecha_registro
+1,Valeria Morales,F,2001-11-24,valeria.morales1@ejemplo.gt,,Sí,2025-08-20
+2,Andrea Pérez,F,16/10/1952,andrea.perez2@ejemplo.gt,Mixco,No,2025-07-03
+3,Tony Stark,M,09-03-91,tony.stark3@ejemplo.gt,Escuintla,false,2025-09-14
+4,Carlos García,M,14-08-50,carlos.garcia4@ejemplo.gt,Villa Nueva,1,2025-08-28
+5,Diego Cuxil,m,1969-04-07,diego.cuxil5@ejemplo.gt,Villa Nueva,0,2025-08-09
+6,Natasha Romanoff,F,1952-12-02,natasha.romanoff6@ejemplo.gt,Villa Nueva,Sí,2025-09-05
+7,Óscar Castillo,M,05/07/1990,oscar.castillo7@ejemplo.gt,Guatemala,Sí,2025-06-16
+8,Gabriela García,F,27-02-86,,Villa Nueva,Sí,2025-09-17
+9,Steve Rogers,M,1991-05-19,steve.rogers9@ejemplo.gt,Guatemala,Sí,2025-08-17
+10,María Morales,F,1967-12-15,maria.morales10@ejemplo.gt,,Sí,2025-08-12
+11,Lucía Castillo,F,23-12-98,lucia.castillo11@ejemplo.gt,Villa Nueva,0,2025-08-04
+12,Wanda Maximoff,F,1983-01-05,wanda.maximoff12@ejemplo.gt,,No,2025-07-03
+13,Carlos Cuxil,hombre,2002-02-11,carlos.cuxil13@ejemplo.gt,Villa Nueva,1,2025-08-22
+14,Pedro Castillo,M,18-11-79,pedro.castillo14@ejemplo.gt,Escuintla,1,2025-10-26
+15,Peter Parker,M,18/05/1985,peter.parker15@ejemplo.gt,Villa Nueva,0,2025-06-11
+16,Diego Méndez,M,1963-07-07,diego.mendez16@ejemplo.gt,Villa Nueva,1,2025-06-12
+17,Juan Hernández,M,1999-03-07,juan.hernandez17@ejemplo.gt,Quetzaltenango,No,2025-06-28
+18,Bruce Banner,Masculino,1977-03-06,bruce.banner18@ejemplo.gt,Escuintla,true,2025-06-21
+19,Rosa García,F,1900-01-01,rosa.garcia19@ejemplo.gt,Guatemala,Sí,2025-09-06
+20,Lucía Castillo,F,1987-05-14,lucia.castillo20@ejemplo.gt,Guatemala,false,2025-08-18
+21,Carol Danvers,F,1982-05-17,carol.danvers21@ejemplo.gt,Escuintla,0,2025-08-15
+22,Pedro Morales,M,19-07-00,,Mixco,false,2025-08-25
+23,Daniela Pérez,F,11/10/1975,daniela.perez23@ejemplo.gt,Quetzaltenango,true,2025-07-10
+24,Stephen Strange,M,29-10-72,stephen.strange24@ejemplo.gt,Quetzaltenango,No,2025-08-04
+25,Carmen Pérez,F,1965-09-11,carmen.perez25@ejemplo.gt,Villa Nueva,true,2025-07-21
+26,Carmen Morales,F,1966-03-30,carmen.morales26@ejemplo.gt,Mixco,1,2025-10-21
+27,Victor von Doom,M,1983-01-09,victor.von.doom27@ejemplo.gt,Guatemala,true,2025-08-02
+28,Diego García,M,1987-08-30,,,1,2025-07-02
+29,Jorge Sic,M,1961-12-11,jorge.sic29@ejemplo.gt,Escuintla,1,2025-10-04
+30,Shuri Udaku,F,2004-09-02,shuri.udaku30@ejemplo.gt,Villa Nueva,Sí,2025-10-22
+31,Carmen Cuxil,Femenino,26-06-89,carmen.cuxil31@ejemplo.gt,Mixco,1,2025-09-12
+32,Carmen Pérez,F,1957-01-22,carmen.perez32@ejemplo.gt,Mixco,Sí,2025-08-06
+33,Thor Odinson,M,1980-11-22,thor.odinson33@ejemplo.gt,Quetzaltenango,Sí,2025-07-29
+34,Óscar Sic,Masculino,1994-11-11,oscar.sic34@ejemplo.gt,,No,2025-10-01
+35,Pedro Morales,M,17/11/1960,pedro.morales35@ejemplo.gt,Mixco,No,2025-09-14
+36,Kamala Khan,F,1988-01-08,kamala.khan36@ejemplo.gt,Villa Nueva,0,2025-06-13
+37,Rosa Morales,F,09-10-62,rosa.morales37@ejemplo.gt,Mixco,1,2025-07-23
+38,Andrea Castillo,F,2000-06-08,andrea.castillo38@ejemplo.gt,,No,2025-08-24
+39,Miles Morales,M,1952-10-10,miles.morales39@ejemplo.gt,Escuintla,false,2025-06-05
+40,Jorge López,M,1956-07-27,jorge.lopez40@ejemplo.gt,Quetzaltenango,Sí,2025-09-26
+41,Óscar Hernández,m,1986-06-03,oscar.hernandez41@ejemplo.gt,Villa Nueva,No,2025-07-15
+42,Jessica Jones,F,1968-10-14,jessica.jones42@ejemplo.gt,Villa Nueva,0,2025-10-07
+43,Rosa Méndez,F,1900-01-01,rosa.mendez43@ejemplo.gt,Villa Nueva,1,2025-06-16
+44,Rosa Méndez,mujer,1974-08-15,rosa.mendez44@ejemplo.gt,Villa Nueva,0,2025-10-20
+45,Matt Murdock,M,1967-04-26,matt.murdock45@ejemplo.gt,Quetzaltenango,No,2025-10-28
+46,Daniela Pérez,F,1973-05-10,,Mixco,true,2025-09-26
+47,Mario López,M,21/05/1953,mario.lopez47@ejemplo.gt,Escuintla,false,2025-06-17
+48,Sue Storm,F,1973-07-07,sue.storm48@ejemplo.gt,Escuintla,Sí,2025-08-18
+49,Óscar Hernández,M,1951-03-27,oscar.hernandez49@ejemplo.gt,Mixco,false,2025-08-05
+50,Kevin Morales,M,31-08-51,kevin.morales50@ejemplo.gt,,false,2025-07-13
+51,Reed Richards,M,27/07/1961,reed.richards51@ejemplo.gt,,1,2025-09-26
+52,Gabriela Hernández,F,15/12/1979,gabriela.hernandez52@ejemplo.gt,,false,2025-08-19
+53,Andrea López,F,1964-09-13,andrea.lopez53@ejemplo.gt,Escuintla,true,2025-10-25
+54,Jean Grey,F,1978-03-07,jean.grey54@ejemplo.gt,Mixco,1,2025-06-04
+55,Diego Hernández,M,1982-03-19,diego.hernandez55@ejemplo.gt,Escuintla,No,2025-06-26
+56,Juan Morales,hombre,1952-11-16,juan.morales56@ejemplo.gt,Mixco,false,2025-08-14
+57,Logan Howlett,M,1900-01-01,logan.howlett57@ejemplo.gt,,0,2025-06-15
+58,Gabriela Méndez,F,02/03/1955,gabriela.mendez58@ejemplo.gt,Guatemala,Sí,2025-10-12
+59,Diego Castillo,M,1959-03-08,diego.castillo59@ejemplo.gt,Guatemala,0,2025-06-14
+60,Ororo Munroe,F,2000-08-30,,Guatemala,Sí,2025-10-10
+61,Lucía Pérez,F,23/02/1994,lucia.perez61@ejemplo.gt,Escuintla,Sí,2025-08-07
+62,José Castillo,M,03/04/1985,,Guatemala,false,2025-10-10
+63,Scott Lang,M,1990-12-06,scott.lang63@ejemplo.gt,Guatemala,1,2025-09-20
+64,Valeria García,F,1953-04-16,valeria.garcia64@ejemplo.gt,Mixco,No,2025-06-30
+65,Mario Hernández,M,1997-08-26,mario.hernandez65@ejemplo.gt,Mixco,0,2025-09-25
+66,Hope van Dyne,F,1979-10-20,hope.van.dyne66@ejemplo.gt,Guatemala,No,2025-09-03
+67,Sofía Ajú,F,01-02-04,sofia.aju67@ejemplo.gt,Escuintla,No,2025-08-31
+68,Jorge Ajú,M,2000-11-12,jorge.aju68@ejemplo.gt,Escuintla,1,2025-09-25
+69,Sam Wilson,M,05-07-01,sam.wilson69@ejemplo.gt,Quetzaltenango,1,2025-10-18
+70,María Morales,F,1985-11-16,maria.morales70@ejemplo.gt,Mixco,true,2025-09-21
+71,Juan Castillo,hombre,1963-06-12,juan.castillo71@ejemplo.gt,Villa Nueva,Sí,2025-08-27
+72,Kate Bishop,F,1967-03-19,kate.bishop72@ejemplo.gt,,Sí,2025-08-18
+73,Andrea Morales,F,1995-06-27,,Escuintla,true,2025-10-22
+74,Sofía Cuxil,f,2003-10-28,sofia.cuxil74@ejemplo.gt,Quetzaltenango,Sí,2025-10-03
+75,Clint Barton,M,1974-02-02,clint.barton75@ejemplo.gt,Guatemala,0,2025-07-22
+76,Sofía Castillo,F,1987-08-03,sofia.castillo76@ejemplo.gt,Escuintla,0,2025-08-17
+77,José Méndez,M,1950-10-06,jose.mendez77@ejemplo.gt,Escuintla,Sí,2025-06-13
+78,Yelena Belova,F,12/02/1985,yelena.belova78@ejemplo.gt,Guatemala,false,2025-07-13
+79,Sofía Sic,F,29/03/1965,,Quetzaltenango,Sí,2025-09-03
+80,José Pérez,M,1984-10-21,jose.perez80@ejemplo.gt,Villa Nueva,0,2025-07-15
+81,Wade Wilson,M,09/01/2002,wade.wilson81@ejemplo.gt,Guatemala,Sí,2025-09-27
+82,Valeria Méndez,F,2001-07-18,valeria.mendez82@ejemplo.gt,Guatemala,Sí,2025-07-16
+83,Rosa López,F,1974-08-02,rosa.lopez83@ejemplo.gt,Mixco,1,2025-06-12
+84,Pepper Potts,F,1900-01-01,pepper.potts84@ejemplo.gt,Quetzaltenango,false,2025-06-24
+85,María Ajú,f,26/09/2004,maria.aju85@ejemplo.gt,Escuintla,true,2025-07-14
+86,Gabriela García,F,1996-10-19,gabriela.garcia86@ejemplo.gt,Quetzaltenango,0,2025-10-20
+87,Nick Fury,M,1992-07-16,nick.fury87@ejemplo.gt,Mixco,1,2025-09-14
+88,Carlos Ajú,m,1987-03-12,,Mixco,No,2025-09-04
+89,José Sic,M,20/03/1958,jose.sic89@ejemplo.gt,Mixco,0,2025-09-13
+90,Jane Foster,F,1955-12-10,jane.foster90@ejemplo.gt,Quetzaltenango,1,2025-06-04
+91,Ana López,F,1980-06-11,ana.lopez91@ejemplo.gt,Mixco,true,2025-07-19
+92,Luis Castillo,M,02/02/1959,,,No,2025-10-14
+93,Eddie Brock,M,06/02/1985,eddie.brock93@ejemplo.gt,Quetzaltenango,false,2025-06-15
+94,Mario Sic,M,21-12-75,mario.sic94@ejemplo.gt,Villa Nueva,0,2025-06-29
+95,Ana Hernández,F,11/07/1987,ana.hernandez95@ejemplo.gt,Escuintla,Sí,2025-07-27
+96,Gwen Stacy,F,1965-03-18,gwen.stacy96@ejemplo.gt,Escuintla,0,2025-09-02
+97,Gabriela Hernández,F,1993-05-06,gabriela.hernandez97@ejemplo.gt,Escuintla,false,2025-09-25
+98,Carmen López,F,28-12-65,carmen.lopez98@ejemplo.gt,Villa Nueva,false,2025-08-17
+99,Ben Grimm,M,1990-02-20,ben.grimm99@ejemplo.gt,Mixco,true,2025-07-07
+100,Kevin Pérez,M,1995-12-28,kevin.perez100@ejemplo.gt,Mixco,0,2025-08-15
+101,Carlos Castillo,M,1965-01-19,carlos.castillo101@ejemplo.gt,Guatemala,0,2025-07-19
+102,Mary Jane Watson,F,1959-10-11,mary.jane.watson102@ejemplo.gt,Mixco,1,2025-07-16
+103,José Méndez,M,1963-11-15,jose.mendez103@ejemplo.gt,Escuintla,false,2025-09-30
+104,Daniela Castillo,mujer,28-10-57,daniela.castillo104@ejemplo.gt,Mixco,false,2025-09-23
+105,Johnny Storm,m,1977-03-16,johnny.storm105@ejemplo.gt,Quetzaltenango,true,2025-07-11
+106,Luis Pérez,M,2004-06-06,luis.perez106@ejemplo.gt,,0,2025-10-21
+107,Ana Morales,F,18/01/1980,ana.morales107@ejemplo.gt,Escuintla,true,2025-06-08
+108,America Chavez,F,1971-05-21,america.chavez108@ejemplo.gt,Guatemala,No,2025-10-07
+109,Diego Morales,M,2003-01-01,diego.morales109@ejemplo.gt,Escuintla,false,2025-07-13
+110,Pedro López,M,1990-10-26,pedro.lopez110@ejemplo.gt,,1,2025-09-16
+111,Bucky Barnes,M,1988-10-28,bucky.barnes111@ejemplo.gt,Guatemala,1,2025-10-20
+112,Gabriela Cuxil,F,1991-06-07,gabriela.cuxil112@ejemplo.gt,Mixco,No,2025-08-20
+113,José Sic,Masculino,22-10-82,jose.sic113@ejemplo.gt,Escuintla,No,2025-06-28
+114,Monica Rambeau,F,1992-02-15,monica.rambeau114@ejemplo.gt,Quetzaltenango,false,2025-06-18
+115,Lucía Hernández,F,1984-11-06,lucia.hernandez115@ejemplo.gt,Guatemala,1,2025-07-21
+116,Andrea Hernández,F,2003-11-11,andrea.hernandez116@ejemplo.gt,Guatemala,1,2025-09-09
+117,Peter Quill,M,1963-03-02,peter.quill117@ejemplo.gt,Quetzaltenango,true,2025-08-18
+118,Juan Morales,M,1990-11-14,juan.morales118@ejemplo.gt,Mixco,No,2025-10-26
+119,Juan Cuxil,M,2004-05-07,juan.cuxil119@ejemplo.gt,,1,2025-09-27
+120,Elektra Natchios,Femenino,1974-06-30,elektra.natchios120@ejemplo.gt,Escuintla,true,2025-10-01
+2,ANDREA PÉREZ,F,16/10/1952,andrea.perez2@ejemplo.gt,Mixco,No,2025-07-03
+53,ANDREA LÓPEZ,F,1964-09-13,andrea.lopez53@ejemplo.gt,Escuintla,true,2025-10-25
+50,KEVIN MORALES,M,31-08-51,kevin.morales50@ejemplo.gt,,false,2025-07-13
+72,KATE BISHOP,F,1967-03-19,kate.bishop72@ejemplo.gt,,Sí,2025-08-18

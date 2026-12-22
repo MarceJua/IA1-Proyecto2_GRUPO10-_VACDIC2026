@@ -1,0 +1,26 @@
+# Base de Citas en Docker (computadora del integrante 3).
+#   docker compose up -d        crea la base y carga el esquema y los datos (solo la primera vez)
+#   docker compose logs -f      muestra el avance; al final aparece la tabla de 03_verificar.sql
+#   docker compose down -v      borra la base para volver a cargarla desde cero
+services:
+  citas:
+    image: postgres:16
+    container_name: robotin-citas
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres          # cámbiela y no la suba al repositorio
+      POSTGRES_DB: citas
+    ports:
+      - "5434:5432"                        # 5434 para no chocar con un PostgreSQL instalado en 5432
+    volumes:
+      - citas_datos:/var/lib/postgresql/data
+      - ./01_esquema.sql:/docker-entrypoint-initdb.d/01_esquema.sql:ro
+      - ./02_datos_ejemplo.sql:/docker-entrypoint-initdb.d/02_datos_ejemplo.sql:ro
+      - ./03_verificar.sql:/docker-entrypoint-initdb.d/03_verificar.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d citas"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+volumes:
+  citas_datos:

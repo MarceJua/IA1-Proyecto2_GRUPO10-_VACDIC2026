@@ -1,0 +1,20 @@
+producto,presentacion,categoria,laboratorio,precio_q,requiere_receta
+Acetaminofén,tabletas 500 mg x 24,analgésico,Genfar,10.00,no
+Aspirina,tabletas 500 mg x 20,analgésico,Bayer,28.00,no
+Ibuprofeno,tabletas 400 mg x 20,analgésico,Pfizer,15.00,no
+Ácido acetilsalicílico,tabletas 500 mg x 20,analgésico,Genfar,12.00,no
+Loratadina,tabletas 10 mg x 10,antialérgico,Genfar,16.00,no
+Amoxicilina,cápsulas 500 mg x 21,antibiótico,Genfar,55.00,sí
+Antigripal,sobres x 10,antigripal,Genfar,35.00,no
+Jarabe para la tos,frasco 120 ml,antigripal,Pfizer,45.00,no
+Metformina,tabletas 850 mg x 30,crónicos,Pfizer,35.00,sí
+Bloqueador solar,tubo 120 ml,cuidado personal,Pfizer,120.00,no
+Pañuelos desechables,caja x 100,cuidado personal,Genfar,14.00,no
+Latverina,tabletas x 7,especialidades,Farmacéutica de Latveria,300.00,sí
+Simbiolax,cápsulas x 10,especialidades,Oscorp,180.00,sí
+Suero Antigamma,ampolla 10 ml,especialidades,Stark Industries Farma,250.00,sí
+Multiversina,tabletas 50 mg x 12,gastrointestinal,Stark Industries Farma,25.00,no
+Omeprazol,cápsulas 20 mg x 14,gastrointestinal,Pfizer,40.00,no
+Suero oral,sobre 1 L,gastrointestinal,Genfar,9.00,no
+Vibranium-C,tabletas efervescentes x 10,vitaminas,Laboratorios Wakanda,45.00,no
+Vitamina C,tabletas efervescentes x 10,vitaminas,Genfar,38.00,no
