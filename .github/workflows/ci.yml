@@ -149,3 +149,24 @@ jobs:
   #   - servidores/marketing/ (ml-kmeans + onnxruntime-node)
   #
 
+
+  ci-abandono:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: fase2/abandono/requirements.txt
+
+      - name: Instalar dependencias del clasificador
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r fase2/abandono/requirements.txt pytest
+
+      - name: Ejecutar pruebas del clasificador de abandono
+        run: python -m pytest -v fase2/abandono/test_abandono.py

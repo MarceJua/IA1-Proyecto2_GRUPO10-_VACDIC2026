@@ -1,0 +1,12 @@
+numpy
+pandas
+scikit-learn==1.7.2
+skl2onnx==1.21.0
+onnx
+onnxruntime
+sqlalchemy
+psycopg[binary]
+matplotlib
+papermill
+ipykernel
+nbconvert
