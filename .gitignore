@@ -26,3 +26,6 @@ dist/
 servidores/soporte/indice_vectorial/
 *.log
 .DS_Store
+
+# Reportes ejecutados del pipeline
+fase2/salidas/
