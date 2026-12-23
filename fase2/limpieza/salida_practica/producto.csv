@@ -1,0 +1,20 @@
+producto_id,nombre,principio_activo,laboratorio,presentacion,categoria,precio_venta,costo,requiere_receta
+1,Aspirina,ácido acetilsalicílico,Bayer,tabletas 500 mg x 20,analgésico,28.0,15.0,False
+2,Ácido acetilsalicílico,ácido acetilsalicílico,Genfar,tabletas 500 mg x 20,analgésico,12.0,5.0,False
+3,Acetaminofén,paracetamol,Genfar,tabletas 500 mg x 24,analgésico,10.0,4.0,False
+4,Ibuprofeno,ibuprofeno,Pfizer,tabletas 400 mg x 20,analgésico,15.0,6.0,False
+5,Antigripal,paracetamol + fenilefrina,Genfar,sobres x 10,antigripal,35.0,16.0,False
+6,Jarabe para la tos,dextrometorfano,Pfizer,frasco 120 ml,antigripal,45.0,22.0,False
+7,Pañuelos desechables,no aplica,Genfar,caja x 100,cuidado personal,14.0,6.0,False
+8,Vitamina C,ácido ascórbico,Genfar,tabletas efervescentes x 10,vitaminas,38.0,17.0,False
+9,Suero oral,sales de rehidratación,Genfar,sobre 1 L,gastrointestinal,9.0,3.5,False
+10,Omeprazol,omeprazol,Pfizer,cápsulas 20 mg x 14,gastrointestinal,40.0,14.0,False
+11,Amoxicilina,amoxicilina,Genfar,cápsulas 500 mg x 21,antibiótico,55.0,20.0,True
+12,Loratadina,loratadina,Genfar,tabletas 10 mg x 10,antialérgico,16.0,6.0,False
+13,Metformina,metformina,Pfizer,tabletas 850 mg x 30,crónicos,35.0,12.0,True
+14,Bloqueador solar,no aplica,Pfizer,tubo 120 ml,cuidado personal,120.0,60.0,False
+15,Suero Antigamma,gammaglobulina estabilizada,Stark Industries Farma,ampolla 10 ml,especialidades,250.0,120.0,True
+16,Simbiolax,resonador sónico oral,Oscorp,cápsulas x 10,especialidades,180.0,80.0,True
+17,Vibranium-C,ácido ascórbico + vibranio,Laboratorios Wakanda,tabletas efervescentes x 10,vitaminas,45.0,20.0,False
+18,Multiversina,dimenhidrinato,Stark Industries Farma,tabletas 50 mg x 12,gastrointestinal,25.0,9.0,False
+19,Latverina,antídoto de latveria,Farmacéutica de Latveria,tabletas x 7,especialidades,300.0,140.0,True
