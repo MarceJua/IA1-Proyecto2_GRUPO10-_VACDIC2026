@@ -20,3 +20,92 @@ jobs:
             exit 1
           fi
           echo "Estructura y seguridad básica verificadas."
+
+  ci-limpieza:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: fase2/limpieza/requirements.txt
+
+      - name: Instalar dependencias de limpieza
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r fase2/limpieza/requirements.txt pytest
+
+      - name: Ejecutar pruebas unitarias de limpieza
+        env:
+          PYTHONPATH: .
+        run: pytest -v fase2/limpieza/test_limpieza.py
+
+  ci-permisos-citas:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: citas
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_dev_pass
+          TZ: America/Guatemala
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d citas"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Inicializar base de datos de citas (esquema base y RLS)
+        env:
+          PGPASSWORD: postgres_dev_pass
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y postgresql-client
+          fi
+          psql -h localhost -p 5434 -U postgres -d citas -v ON_ERROR_STOP=1 -f base_datos_p2/citas/01_esquema.sql
+          psql -h localhost -p 5434 -U postgres -d citas -v ON_ERROR_STOP=1 -f base_datos_p2/citas/02_datos_ejemplo.sql
+          psql -h localhost -p 5434 -U postgres -d citas -v ON_ERROR_STOP=1 -f base_datos_p2/citas/03_verificar.sql
+          psql -h localhost -p 5434 -U postgres -d citas -v ON_ERROR_STOP=1 -f bd/citas/citas.sql
+
+      - name: Instalar dependencias de pruebas RLS
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest "psycopg[binary]"
+
+      - name: Ejecutar pruebas de permisos RLS y exclusión de citas
+        env:
+          CITAS_TEST_DB_URL: postgresql://robotin_citas:citas_dev_pass@localhost:5434/citas
+        run: pytest -v bd/citas/test_citas_rls.py
+
+  # ---------------------------------------------------------------------------
+  # Jobs futuros (conectar conforme se cierren las siguientes HUs)
+  # ---------------------------------------------------------------------------
+  # ci-go:
+  #   Pruebas y compilación en Go para los servidores MCP:
+  #   - servidores/soporte/ (RAG + Ollama + chromem-go)
+  #   - servidores/base_datos/ (pgx + consultas seguras sobre vistas)
+  #
+  # ci-ts:
+  #   Lint, build y pruebas en TypeScript/Node.js para el servidor MCP:
+  #   - servidores/marketing/ (ml-kmeans + onnxruntime-node)
+  #
+  # ci-permisos-farmacia:
+  #   Servicio postgres:16 inicializado con base_datos_p2/farmacia/ +
+  #   bd/farmacia/roles.sql para validar vistas y permisos GRANT SELECT
+  #   por rol (cliente, farmaceutico, gerente).
+
