@@ -92,6 +92,50 @@ jobs:
           CITAS_TEST_DB_URL: postgresql://robotin_citas:citas_dev_pass@localhost:5434/citas
         run: pytest -v bd/citas/test_citas_rls.py
 
+  ci-permisos-farmacia:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: farmacia
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_dev_pass
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d farmacia"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Inicializar base de la farmacia y roles.sql
+        env:
+          PGPASSWORD: postgres_dev_pass
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y postgresql-client
+          fi
+          for f in base_datos_p2/farmacia/01_esquema.sql base_datos_p2/farmacia/02_datos_ejemplo.sql base_datos_p2/farmacia/03_verificar.sql bd/farmacia/roles.sql; do
+            psql -h localhost -p 5433 -U postgres -d farmacia -v ON_ERROR_STOP=1 -f "$f"
+          done
+
+      - name: Instalar dependencias de pruebas de permisos
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest "psycopg[binary]"
+
+      - name: Ejecutar pruebas de permisos por rol
+        run: pytest -v bd/farmacia/test_roles.py
+
   # ---------------------------------------------------------------------------
   # Jobs futuros (conectar conforme se cierren las siguientes HUs)
   # ---------------------------------------------------------------------------
@@ -104,8 +148,4 @@ jobs:
   #   Lint, build y pruebas en TypeScript/Node.js para el servidor MCP:
   #   - servidores/marketing/ (ml-kmeans + onnxruntime-node)
   #
-  # ci-permisos-farmacia:
-  #   Servicio postgres:16 inicializado con base_datos_p2/farmacia/ +
-  #   bd/farmacia/roles.sql para validar vistas y permisos GRANT SELECT
-  #   por rol (cliente, farmaceutico, gerente).
 
