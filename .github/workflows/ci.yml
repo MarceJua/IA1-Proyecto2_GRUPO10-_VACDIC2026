@@ -136,13 +136,55 @@ jobs:
       - name: Ejecutar pruebas de permisos por rol
         run: pytest -v bd/farmacia/test_roles.py
 
+  ci-base-datos-go:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: farmacia
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_dev_pass
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d farmacia"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: servidores/base_datos/go.mod
+          cache-dependency-path: servidores/base_datos/go.sum
+
+      - name: Inicializar base de la farmacia y roles.sql
+        env:
+          PGPASSWORD: postgres_dev_pass
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y postgresql-client
+          fi
+          for f in base_datos_p2/farmacia/01_esquema.sql base_datos_p2/farmacia/02_datos_ejemplo.sql bd/farmacia/roles.sql; do
+            psql -h localhost -p 5433 -U postgres -d farmacia -v ON_ERROR_STOP=1 -f "$f"
+          done
+
+      - name: Pruebas del servidor de base de datos (go vet + go test)
+        working-directory: servidores/base_datos
+        run: |
+          go vet ./...
+          go test -count=1 -v ./...
+
   # ---------------------------------------------------------------------------
   # Jobs futuros (conectar conforme se cierren las siguientes HUs)
   # ---------------------------------------------------------------------------
-  # ci-go:
-  #   Pruebas y compilación en Go para los servidores MCP:
+  # ci-go-soporte:
+  #   Pruebas y compilación en Go del servidor MCP:
   #   - servidores/soporte/ (RAG + Ollama + chromem-go)
-  #   - servidores/base_datos/ (pgx + consultas seguras sobre vistas)
   #
   # ci-ts:
   #   Lint, build y pruebas en TypeScript/Node.js para el servidor MCP:
