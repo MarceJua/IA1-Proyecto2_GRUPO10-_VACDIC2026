@@ -1,0 +1,35 @@
+# Configuración de servidores MCP para Robotín (transporte Streamable HTTP)
+# Contrato global: GEMINI.md · Proyecto 2: Robotín (Grupo 10)
+#
+# Cero hardcoding de IPs: definir las variables TAILSCALE_INT*_IP en el archivo
+# .env local (no versionado). Si no están definidas, usan localhost para
+# pruebas locales en una sola máquina.
+#
+# Los encabezados de seguridad (Authorization: Bearer <jwt> y Origin) se
+# inyectan dinámicamente en tiempo de ejecución desde Robotín.
+
+servers:
+  medicina:
+    transport: streamable_http
+    url: "http://${TAILSCALE_INT1_IP:-localhost}:8001/mcp"
+    descripcion: "Servidor 1 · Medicina (Python + SWI-Prolog / janus)"
+
+  soporte:
+    transport: streamable_http
+    url: "http://${TAILSCALE_INT1_IP:-localhost}:8002/mcp"
+    descripcion: "Servidor 2 · Soporte (Go + RAG Ollama + chromem-go)"
+
+  marketing:
+    transport: streamable_http
+    url: "http://${TAILSCALE_INT2_IP:-localhost}:8003/mcp"
+    descripcion: "Servidor 3 · Marketing (TypeScript + ml-kmeans + onnxruntime-node)"
+
+  base_datos:
+    transport: streamable_http
+    url: "http://${TAILSCALE_INT2_IP:-localhost}:8004/mcp"
+    descripcion: "Servidor 4 · Base de Datos (Go + pgx)"
+
+  citas:
+    transport: streamable_http
+    url: "http://${TAILSCALE_INT3_IP:-localhost}:8005/mcp"
+    descripcion: "Servidor 5 · Citas (Python + Google Calendar + psycopg)"

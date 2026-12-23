@@ -1,0 +1,98 @@
+# Matriz de permisos por rol — Capa 1 de seguridad en Robotín
+# Contrato global: GEMINI.md · Proyecto 2: Robotín (Grupo 10)
+#
+# El modelo de lenguaje nunca decide el rol ni el cliente_id; Robotín filtra
+# las tarjetas y herramientas expuestas al agente según esta matriz y firma
+# el JWT HS256 enviado a los servidores MCP.
+
+roles:
+  cliente:
+    descripcion: "Cliente de la farmacia con acceso a soporte, vistas permitidas, gestión de sus propias citas y productos relacionados."
+    servidores:
+      soporte:
+        - buscar_producto
+        - consultar_precio
+        - consultar_politica
+        - buscar_en_internet
+      base_datos:
+        - listar_vistas
+        - describir_vista
+        - consultar
+      citas:
+        - listar_servicios
+        - consultar_disponibilidad
+        - agendar_cita
+        - mis_citas
+        - cancelar_cita
+      marketing:
+        - productos_relacionados
+
+  farmaceutico:
+    descripcion: "Farmacéutico con acceso a apoyo clínico, soporte, consultas de BD, agenda de su sucursal y productos relacionados."
+    servidores:
+      medicina:
+        - diagnosticar
+        - recomendar_medicamento
+        - verificar_interacciones
+        - revisar_existencias
+        - sugerir_alternativa
+      soporte:
+        - buscar_producto
+        - consultar_precio
+        - consultar_politica
+        - buscar_en_internet
+      base_datos:
+        - listar_vistas
+        - describir_vista
+        - consultar
+      citas:
+        - listar_servicios
+        - consultar_disponibilidad
+        - agendar_cita
+        - cancelar_cita
+        - agenda_sucursal
+        - registrar_asistencia
+      marketing:
+        - productos_relacionados
+
+  gerente:
+    descripcion: "Gerente con acceso completo a medicina, soporte (incluyendo reindexación), analítica de marketing, consultas avanzadas de BD y supervisión de agenda."
+    servidores:
+      medicina:
+        - diagnosticar
+        - recomendar_medicamento
+        - verificar_interacciones
+        - revisar_existencias
+        - sugerir_alternativa
+      soporte:
+        - buscar_producto
+        - consultar_precio
+        - consultar_politica
+        - reindexar_catalogo
+        - buscar_en_internet
+      marketing:
+        - evaluar_k
+        - segmentar_clientes
+        - describir_segmento
+        - segmento_de_cliente
+        - riesgo_abandono
+        - clientes_en_riesgo
+        - productos_relacionados
+        - proponer_campana
+      base_datos:
+        - listar_vistas
+        - describir_vista
+        - consultar
+        - explicar_consulta
+      citas:
+        - listar_servicios
+        - consultar_disponibilidad
+        - agenda_sucursal
+
+# Herramientas con efectos de escritura/mutación que requieren confirmación
+# explícita del usuario en Robotín antes de ejecutarse.
+herramientas_que_modifican_datos:
+  - reindexar_catalogo
+  - agendar_cita
+  - cancelar_cita
+  - registrar_asistencia
