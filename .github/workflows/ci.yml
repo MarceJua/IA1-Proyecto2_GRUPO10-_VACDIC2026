@@ -179,6 +179,18 @@ jobs:
           go vet ./...
           go test -count=1 -v ./...
 
+  ci-medicina:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Construir imagen Docker de Medicina (Python 3.11 + SWI-Prolog + janus)
+        run: docker build -t robotin-mcp-medicina:ci servidores/medicina
+
+      - name: Ejecutar pruebas MCP de Medicina (pytest + cliente MCP real + JWT 401/403)
+        run: docker run --rm robotin-mcp-medicina:ci pytest -v tests/test_medicina_mcp.py
+
   # ---------------------------------------------------------------------------
   # Jobs futuros (conectar conforme se cierren las siguientes HUs)
   # ---------------------------------------------------------------------------
@@ -190,7 +202,6 @@ jobs:
   #   Lint, build y pruebas en TypeScript/Node.js para el servidor MCP:
   #   - servidores/marketing/ (ml-kmeans + onnxruntime-node)
   #
-
 
   ci-abandono:
     runs-on: ubuntu-latest
