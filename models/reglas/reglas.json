@@ -1,0 +1,743 @@
+{
+  "version_formato": 1,
+  "fecha_generacion": "2026-12-24T07:13:13Z",
+  "fecha_corte": "2026-10-05",
+  "algoritmo": "fpgrowth",
+  "nivel_canasta": "producto",
+  "parametros": {
+    "algoritmo": "fpgrowth",
+    "nivel_canasta": "producto",
+    "min_soporte": 0.01,
+    "min_confianza": 0.2,
+    "min_lift": 1.0,
+    "max_len_itemset": 3,
+    "semanas_prueba": 8,
+    "fecha_corte": "",
+    "top_k": 5,
+    "min_combos": 3,
+    "descuento_combo_pct": 10.0,
+    "directorio_salida": "/repo/models/reglas"
+  },
+  "aviso": "Las recomendaciones de productos relacionados tienen fines comerciales y de apoyo en mostrador; no sustituyen a la tarjeta de Medicina ni el criterio de un profesional de la salud.",
+  "reglas_negocio": {
+    "cliente_excluye_receta": true,
+    "cliente_excluye_sin_disponibilidad": true,
+    "no_sustituye_medicina": true
+  },
+  "reglas": [
+    {
+      "regla_id": 1,
+      "antecedentes": [
+        "Multiversina"
+      ],
+      "consecuentes": [
+        "Suero oral"
+      ],
+      "antecedentes_ids": [
+        18
+      ],
+      "consecuentes_ids": [
+        9
+      ],
+      "soporte": 0.029836,
+      "confianza": 0.758333,
+      "lift": 8.044928,
+      "conviction": 3.7479,
+      "requiere_receta": false,
+      "disponible": true,
+      "permitida_para_cliente": true,
+      "consecuentes_detalle": [
+        {
+          "producto_id": 9,
+          "nombre": "Suero oral",
+          "principio_activo": "sales de rehidratación",
+          "presentacion": "sobre 1 L",
+          "categoria": "gastrointestinal",
+          "precio_venta": 9.0,
+          "costo": 3.5,
+          "margen_unitario": 5.5,
+          "margen_pct": 61.11,
+          "requiere_receta": false,
+          "disponible": true,
+          "existencias_totales": 253
+        }
+      ]
+    },
+    {
+      "regla_id": 2,
+      "antecedentes": [
+        "Suero oral"
+      ],
+      "consecuentes": [
+        "Multiversina"
+      ],
+      "antecedentes_ids": [
+        9
+      ],
+      "consecuentes_ids": [
+        18
+      ],
+      "soporte": 0.029836,
+      "confianza": 0.316522,
+      "lift": 8.044928,
+      "conviction": 1.4055,
+      "requiere_receta": false,
+      "disponible": true,
+      "permitida_para_cliente": true,
+      "consecuentes_detalle": [
+        {
+          "producto_id": 18,
+          "nombre": "Multiversina",
+          "principio_activo": "dimenhidrinato",
+          "presentacion": "tabletas 50 mg x 12",
+          "categoria": "gastrointestinal",
+          "precio_venta": 25.0,
+          "costo": 9.0,
+          "margen_unitario": 16.0,
+          "margen_pct": 64.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "existencias_totales": 207
+        }
+      ]
+    },
+    {
+      "regla_id": 3,
+      "antecedentes": [
+        "Vibranium-C"
+      ],
+      "consecuentes": [
+        "Vitamina C"
+      ],
+      "antecedentes_ids": [
+        17
+      ],
+      "consecuentes_ids": [
+        8
+      ],
+      "soporte": 0.02623,
+      "confianza": 0.761905,
+      "lift": 6.875176,
+      "conviction": 3.7346,
+      "requiere_receta": false,
+      "disponible": true,
+      "permitida_para_cliente": true,
+      "consecuentes_detalle": [
+        {
+          "producto_id": 8,
+          "nombre": "Vitamina C",
+          "principio_activo": "ácido ascórbico",
+          "presentacion": "tabletas efervescentes x 10",
+          "categoria": "vitaminas",
+          "precio_venta": 38.0,
+          "costo": 17.0,
+          "margen_unitario": 21.0,
+          "margen_pct": 55.26,
+          "requiere_receta": false,
+          "disponible": true,
+          "existencias_totales": 304
+        }
+      ]
+    },
+    {
+      "regla_id": 4,
+      "antecedentes": [
+        "Vitamina C"
+      ],
+      "consecuentes": [
+        "Vibranium-C"
+      ],
+      "antecedentes_ids": [
+        8
+      ],
+      "consecuentes_ids": [
+        17
+      ],
+      "soporte": 0.02623,
+      "confianza": 0.236686,
+      "lift": 6.875176,
+      "conviction": 1.265,
+      "requiere_receta": false,
+      "disponible": true,
+      "permitida_para_cliente": true,
+      "consecuentes_detalle": [
+        {
+          "producto_id": 17,
+          "nombre": "Vibranium-C",
+          "principio_activo": "ácido ascórbico + vibranio",
+          "presentacion": "tabletas efervescentes x 10",
+          "categoria": "vitaminas",
+          "precio_venta": 45.0,
+          "costo": 20.0,
+          "margen_unitario": 25.0,
+          "margen_pct": 55.56,
+          "requiere_receta": false,
+          "disponible": true,
+          "existencias_totales": 254
+        }
+      ]
+    },
+    {
+      "regla_id": 5,
+      "antecedentes": [
+        "Pañuelos desechables"
+      ],
+      "consecuentes": [
+        "Antigripal"
+      ],
+      "antecedentes_ids": [
+        7
+      ],
+      "consecuentes_ids": [
+        5
+      ],
+      "soporte": 0.128197,
+      "confianza": 0.945586,
+      "lift": 4.260028,
+      "conviction": 14.2985,
+      "requiere_receta": false,
+      "disponible": true,
+      "permitida_para_cliente": true,
+      "consecuentes_detalle": [
+        {
+          "producto_id": 5,
+          "nombre": "Antigripal",
+          "principio_activo": "paracetamol + fenilefrina",
+          "presentacion": "sobres x 10",
+          "categoria": "antigripal",
+          "precio_venta": 35.0,
+          "costo": 16.0,
+          "margen_unitario": 19.0,
+          "margen_pct": 54.29,
+          "requiere_receta": false,
+          "disponible": true,
+          "existencias_totales": 290
+        }
+      ]
+    },
+    {
+      "regla_id": 6,
+      "antecedentes": [
+        "Antigripal"
+      ],
+      "consecuentes": [
+        "Pañuelos desechables"
+      ],
+      "antecedentes_ids": [
+        5
+      ],
+      "consecuentes_ids": [
+        7
+      ],
+      "soporte": 0.128197,
+      "confianza": 0.577548,
+      "lift": 4.260028,
+      "conviction": 2.0462,
+      "requiere_receta": false,
+      "disponible": true,
+      "permitida_para_cliente": true,
+      "consecuentes_detalle": [
+        {
+          "producto_id": 7,
+          "nombre": "Pañuelos desechables",
+          "principio_activo": "no aplica",
+          "presentacion": "caja x 100",
+          "categoria": "cuidado personal",
+          "precio_venta": 14.0,
+          "costo": 6.0,
+          "margen_unitario": 8.0,
+          "margen_pct": 57.14,
+          "requiere_receta": false,
+          "disponible": true,
+          "existencias_totales": 271
+        }
+      ]
+    },
+    {
+      "regla_id": 7,
+      "antecedentes": [
+        "Antigripal"
+      ],
+      "consecuentes": [
+        "Jarabe para la tos"
+      ],
+      "antecedentes_ids": [
+        5
+      ],
+      "consecuentes_ids": [
+        6
+      ],
+      "soporte": 0.089836,
+      "confianza": 0.404727,
+      "lift": 4.094251,
+      "conviction": 1.5138,
+      "requiere_receta": false,
+      "disponible": true,
+      "permitida_para_cliente": true,
+      "consecuentes_detalle": [
+        {
+          "producto_id": 6,
+          "nombre": "Jarabe para la tos",
+          "principio_activo": "dextrometorfano",
+          "presentacion": "frasco 120 ml",
+          "categoria": "antigripal",
+          "precio_venta": 45.0,
+          "costo": 22.0,
+          "margen_unitario": 23.0,
+          "margen_pct": 51.11,
+          "requiere_receta": false,
+          "disponible": true,
+          "existencias_totales": 183
+        }
+      ]
+    },
+    {
+      "regla_id": 8,
+      "antecedentes": [
+        "Jarabe para la tos"
+      ],
+      "consecuentes": [
+        "Antigripal"
+      ],
+      "antecedentes_ids": [
+        6
+      ],
+      "consecuentes_ids": [
+        5
+      ],
+      "soporte": 0.089836,
+      "confianza": 0.908789,
+      "lift": 4.094251,
+      "conviction": 8.5301,
+      "requiere_receta": false,
+      "disponible": true,
+      "permitida_para_cliente": true,
+      "consecuentes_detalle": [
+        {
+          "producto_id": 5,
+          "nombre": "Antigripal",
+          "principio_activo": "paracetamol + fenilefrina",
+          "presentacion": "sobres x 10",
+          "categoria": "antigripal",
+          "precio_venta": 35.0,
+          "costo": 16.0,
+          "margen_unitario": 19.0,
+          "margen_pct": 54.29,
+          "requiere_receta": false,
+          "disponible": true,
+          "existencias_totales": 290
+        }
+      ]
+    }
+  ],
+  "productos_relacionados_index": {
+    "Antigripal": {
+      "todos": [
+        {
+          "producto_id": 7,
+          "producto": "Pañuelos desechables",
+          "presentacion": "caja x 100",
+          "categoria": "cuidado personal",
+          "precio_venta": 14.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.128197,
+          "confianza": 0.577548,
+          "lift": 4.260028,
+          "antecedentes": [
+            "Antigripal"
+          ]
+        },
+        {
+          "producto_id": 6,
+          "producto": "Jarabe para la tos",
+          "presentacion": "frasco 120 ml",
+          "categoria": "antigripal",
+          "precio_venta": 45.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.089836,
+          "confianza": 0.404727,
+          "lift": 4.094251,
+          "antecedentes": [
+            "Antigripal"
+          ]
+        }
+      ],
+      "cliente_seguro": [
+        {
+          "producto_id": 7,
+          "producto": "Pañuelos desechables",
+          "presentacion": "caja x 100",
+          "categoria": "cuidado personal",
+          "precio_venta": 14.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.128197,
+          "confianza": 0.577548,
+          "lift": 4.260028,
+          "antecedentes": [
+            "Antigripal"
+          ]
+        },
+        {
+          "producto_id": 6,
+          "producto": "Jarabe para la tos",
+          "presentacion": "frasco 120 ml",
+          "categoria": "antigripal",
+          "precio_venta": 45.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.089836,
+          "confianza": 0.404727,
+          "lift": 4.094251,
+          "antecedentes": [
+            "Antigripal"
+          ]
+        }
+      ]
+    },
+    "Jarabe para la tos": {
+      "todos": [
+        {
+          "producto_id": 5,
+          "producto": "Antigripal",
+          "presentacion": "sobres x 10",
+          "categoria": "antigripal",
+          "precio_venta": 35.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.089836,
+          "confianza": 0.908789,
+          "lift": 4.094251,
+          "antecedentes": [
+            "Jarabe para la tos"
+          ]
+        }
+      ],
+      "cliente_seguro": [
+        {
+          "producto_id": 5,
+          "producto": "Antigripal",
+          "presentacion": "sobres x 10",
+          "categoria": "antigripal",
+          "precio_venta": 35.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.089836,
+          "confianza": 0.908789,
+          "lift": 4.094251,
+          "antecedentes": [
+            "Jarabe para la tos"
+          ]
+        }
+      ]
+    },
+    "Multiversina": {
+      "todos": [
+        {
+          "producto_id": 9,
+          "producto": "Suero oral",
+          "presentacion": "sobre 1 L",
+          "categoria": "gastrointestinal",
+          "precio_venta": 9.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.029836,
+          "confianza": 0.758333,
+          "lift": 8.044928,
+          "antecedentes": [
+            "Multiversina"
+          ]
+        }
+      ],
+      "cliente_seguro": [
+        {
+          "producto_id": 9,
+          "producto": "Suero oral",
+          "presentacion": "sobre 1 L",
+          "categoria": "gastrointestinal",
+          "precio_venta": 9.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.029836,
+          "confianza": 0.758333,
+          "lift": 8.044928,
+          "antecedentes": [
+            "Multiversina"
+          ]
+        }
+      ]
+    },
+    "Pañuelos desechables": {
+      "todos": [
+        {
+          "producto_id": 5,
+          "producto": "Antigripal",
+          "presentacion": "sobres x 10",
+          "categoria": "antigripal",
+          "precio_venta": 35.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.128197,
+          "confianza": 0.945586,
+          "lift": 4.260028,
+          "antecedentes": [
+            "Pañuelos desechables"
+          ]
+        }
+      ],
+      "cliente_seguro": [
+        {
+          "producto_id": 5,
+          "producto": "Antigripal",
+          "presentacion": "sobres x 10",
+          "categoria": "antigripal",
+          "precio_venta": 35.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.128197,
+          "confianza": 0.945586,
+          "lift": 4.260028,
+          "antecedentes": [
+            "Pañuelos desechables"
+          ]
+        }
+      ]
+    },
+    "Suero oral": {
+      "todos": [
+        {
+          "producto_id": 18,
+          "producto": "Multiversina",
+          "presentacion": "tabletas 50 mg x 12",
+          "categoria": "gastrointestinal",
+          "precio_venta": 25.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.029836,
+          "confianza": 0.316522,
+          "lift": 8.044928,
+          "antecedentes": [
+            "Suero oral"
+          ]
+        }
+      ],
+      "cliente_seguro": [
+        {
+          "producto_id": 18,
+          "producto": "Multiversina",
+          "presentacion": "tabletas 50 mg x 12",
+          "categoria": "gastrointestinal",
+          "precio_venta": 25.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.029836,
+          "confianza": 0.316522,
+          "lift": 8.044928,
+          "antecedentes": [
+            "Suero oral"
+          ]
+        }
+      ]
+    },
+    "Vibranium-C": {
+      "todos": [
+        {
+          "producto_id": 8,
+          "producto": "Vitamina C",
+          "presentacion": "tabletas efervescentes x 10",
+          "categoria": "vitaminas",
+          "precio_venta": 38.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.02623,
+          "confianza": 0.761905,
+          "lift": 6.875176,
+          "antecedentes": [
+            "Vibranium-C"
+          ]
+        }
+      ],
+      "cliente_seguro": [
+        {
+          "producto_id": 8,
+          "producto": "Vitamina C",
+          "presentacion": "tabletas efervescentes x 10",
+          "categoria": "vitaminas",
+          "precio_venta": 38.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.02623,
+          "confianza": 0.761905,
+          "lift": 6.875176,
+          "antecedentes": [
+            "Vibranium-C"
+          ]
+        }
+      ]
+    },
+    "Vitamina C": {
+      "todos": [
+        {
+          "producto_id": 17,
+          "producto": "Vibranium-C",
+          "presentacion": "tabletas efervescentes x 10",
+          "categoria": "vitaminas",
+          "precio_venta": 45.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.02623,
+          "confianza": 0.236686,
+          "lift": 6.875176,
+          "antecedentes": [
+            "Vitamina C"
+          ]
+        }
+      ],
+      "cliente_seguro": [
+        {
+          "producto_id": 17,
+          "producto": "Vibranium-C",
+          "presentacion": "tabletas efervescentes x 10",
+          "categoria": "vitaminas",
+          "precio_venta": 45.0,
+          "requiere_receta": false,
+          "disponible": true,
+          "soporte": 0.02623,
+          "confianza": 0.236686,
+          "lift": 6.875176,
+          "antecedentes": [
+            "Vitamina C"
+          ]
+        }
+      ]
+    }
+  },
+  "combos_propuestos": [
+    {
+      "combo_id": 1,
+      "productos": [
+        "Vibranium-C",
+        "Vitamina C"
+      ],
+      "categorias": [
+        "vitaminas",
+        "vitaminas"
+      ],
+      "tipo_accion": "Combo promocional en mostrador",
+      "soporte": 0.02623,
+      "confianza": 0.761905,
+      "lift": 6.875176,
+      "precio_individual_total_q": 83.0,
+      "costo_total_q": 37.0,
+      "margen_base_q": 46.0,
+      "margen_base_pct": 55.42,
+      "descuento_sugerido_pct": 10.0,
+      "precio_combo_sugerido_q": 74.7,
+      "margen_combo_q": 37.7,
+      "margen_combo_pct": 50.47,
+      "requiere_receta": false,
+      "disponible": true,
+      "justificacion": "Asociación con lift=6.88 (se compran juntos 6.88x más que por azar), confianza=76.2% y soporte=2.62%. Margen conjunto base de Q46.00 (55.4%), permitiendo un descuento de 10.0% conservando Q37.70 (50.5%) de margen. Ambos productos son de venta libre y tienen existencias actuales."
+    },
+    {
+      "combo_id": 2,
+      "productos": [
+        "Multiversina",
+        "Suero oral"
+      ],
+      "categorias": [
+        "gastrointestinal",
+        "gastrointestinal"
+      ],
+      "tipo_accion": "Combo promocional en mostrador",
+      "soporte": 0.029836,
+      "confianza": 0.758333,
+      "lift": 8.044928,
+      "precio_individual_total_q": 34.0,
+      "costo_total_q": 12.5,
+      "margen_base_q": 21.5,
+      "margen_base_pct": 63.24,
+      "descuento_sugerido_pct": 10.0,
+      "precio_combo_sugerido_q": 30.6,
+      "margen_combo_q": 18.1,
+      "margen_combo_pct": 59.15,
+      "requiere_receta": false,
+      "disponible": true,
+      "justificacion": "Asociación con lift=8.04 (se compran juntos 8.04x más que por azar), confianza=75.8% y soporte=2.98%. Margen conjunto base de Q21.50 (63.2%), permitiendo un descuento de 10.0% conservando Q18.10 (59.1%) de margen. Ambos productos son de venta libre y tienen existencias actuales."
+    },
+    {
+      "combo_id": 3,
+      "productos": [
+        "Antigripal",
+        "Jarabe para la tos"
+      ],
+      "categorias": [
+        "antigripal",
+        "antigripal"
+      ],
+      "tipo_accion": "Combo promocional en mostrador",
+      "soporte": 0.089836,
+      "confianza": 0.404727,
+      "lift": 4.094251,
+      "precio_individual_total_q": 80.0,
+      "costo_total_q": 38.0,
+      "margen_base_q": 42.0,
+      "margen_base_pct": 52.5,
+      "descuento_sugerido_pct": 10.0,
+      "precio_combo_sugerido_q": 72.0,
+      "margen_combo_q": 34.0,
+      "margen_combo_pct": 47.22,
+      "requiere_receta": false,
+      "disponible": true,
+      "justificacion": "Asociación con lift=4.09 (se compran juntos 4.09x más que por azar), confianza=40.5% y soporte=8.98%. Margen conjunto base de Q42.00 (52.5%), permitiendo un descuento de 10.0% conservando Q34.00 (47.2%) de margen. Ambos productos son de venta libre y tienen existencias actuales."
+    },
+    {
+      "combo_id": 4,
+      "productos": [
+        "Pañuelos desechables",
+        "Antigripal"
+      ],
+      "categorias": [
+        "cuidado personal",
+        "antigripal"
+      ],
+      "tipo_accion": "Acomodo cruzado en anaquel (cross-merchandising) + combo",
+      "soporte": 0.128197,
+      "confianza": 0.945586,
+      "lift": 4.260028,
+      "precio_individual_total_q": 49.0,
+      "costo_total_q": 22.0,
+      "margen_base_q": 27.0,
+      "margen_base_pct": 55.1,
+      "descuento_sugerido_pct": 10.0,
+      "precio_combo_sugerido_q": 44.1,
+      "margen_combo_q": 22.1,
+      "margen_combo_pct": 50.11,
+      "requiere_receta": false,
+      "disponible": true,
+      "justificacion": "Asociación con lift=4.26 (se compran juntos 4.26x más que por azar), confianza=94.6% y soporte=12.82%. Margen conjunto base de Q27.00 (55.1%), permitiendo un descuento de 10.0% conservando Q22.10 (50.1%) de margen. Ambos productos son de venta libre y tienen existencias actuales."
+    }
+  ],
+  "regla_sorprendente": {
+    "antecedentes": [
+      "Pañuelos desechables"
+    ],
+    "consecuentes": [
+      "Antigripal"
+    ],
+    "categorias": [
+      "cuidado personal",
+      "antigripal"
+    ],
+    "soporte": 0.128197,
+    "confianza": 0.945586,
+    "lift": 4.260028,
+    "tipo": "co-compra_entre_categorias_distintas",
+    "explicacion": "Aunque 'Pañuelos desechables' (categoría cuidado personal) y 'Antigripal' (categoría antigripal) pertenecen a categorías distintas del catálogo, muestran un lift de 4.26 y confianza de 94.6%. Esto indica compra complementaria por ocasión de uso (mismo episodio del cliente) más que sustitución dentro de la misma categoría. Evidencia en datos: Se registraron 782 ventas conjuntas en total; el mes con mayor concentración fue 2026-11 con 64 ventas (8.2% del total).",
+    "evidencia_tablas": [
+      "Se registraron 782 ventas conjuntas en total; el mes con mayor concentración fue 2026-11 con 64 ventas (8.2% del total)."
+    ]
+  }
+}

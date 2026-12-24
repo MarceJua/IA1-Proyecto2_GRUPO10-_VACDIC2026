@@ -1,0 +1,434 @@
+{
+  "version_formato": 1,
+  "archivo_reglas": "reglas.json",
+  "fecha_generacion": "2026-12-24T07:13:13Z",
+  "fecha_corte": "2026-10-05",
+  "algoritmo": "fpgrowth",
+  "nivel_canasta": "producto",
+  "justificacion_nivel": "Se eligió el nivel 'producto' porque la herramienta productos_relacionados(producto, n=5) de Marketing, las decisiones de combos con margen exacto y el filtro de receta/existencias operan directamente a nivel de producto comercial.",
+  "parametros": {
+    "algoritmo": "fpgrowth",
+    "nivel_canasta": "producto",
+    "min_soporte": 0.01,
+    "min_confianza": 0.2,
+    "min_lift": 1.0,
+    "max_len_itemset": 3,
+    "semanas_prueba": 8,
+    "fecha_corte": "",
+    "top_k": 5,
+    "min_combos": 3,
+    "descuento_combo_pct": 10.0,
+    "directorio_salida": "/repo/models/reglas"
+  },
+  "resumen_canastas": {
+    "total_canastas": 6100,
+    "canastas_entrenamiento": 5477,
+    "canastas_prueba": 623,
+    "canastas_multielemento_total": 2454,
+    "canastas_multielemento_prueba": 271,
+    "promedio_items_por_canasta": 1.453,
+    "items_unicos": 19,
+    "fecha_inicio_datos": "2025-06-01",
+    "fecha_fin_datos": "2026-11-30"
+  },
+  "reglas_minadas": {
+    "entrenamiento": {
+      "itemsets_frecuentes": 23,
+      "reglas_brutas": 8,
+      "reglas_lift_gt_1": 8
+    },
+    "produccion": {
+      "itemsets_frecuentes": 23,
+      "reglas_brutas": 8,
+      "reglas_lift_gt_1": 8
+    },
+    "total_exportadas": 8,
+    "permitidas_para_cliente": 8,
+    "excluidas_para_cliente": 0,
+    "lift_maximo": 8.0449,
+    "lift_promedio": 5.8186
+  },
+  "evaluacion_temporal": {
+    "k": 5,
+    "canastas_evaluadas": 271,
+    "consultas_evaluadas": 588,
+    "consultas_cubiertas_por_reglas": 425,
+    "cobertura_reglas_pct": 72.28,
+    "hit_rate_reglas": 0.7806,
+    "hit_rate_solo_reglas": 0.6241,
+    "hit_rate_reglas_en_cubiertas": 0.8635,
+    "precision_reglas": 0.1806,
+    "precision_solo_reglas": 0.4974,
+    "recall_reglas": 0.727,
+    "mrr_reglas": 0.6743,
+    "hit_rate_linea_base": 0.7211,
+    "precision_linea_base": 0.1673,
+    "recall_linea_base": 0.6667,
+    "mrr_linea_base": 0.4991,
+    "mejora_absoluta_hit_rate": 0.0595,
+    "mejora_relativa_hit_rate_pct": 8.25,
+    "mejora_relativa_mrr_pct": 35.11,
+    "supera_linea_base": true,
+    "cumple_meta_excelente_20pct": false
+  },
+  "top_mas_vendidos_entrenamiento": [
+    {
+      "item": "Antigripal",
+      "frecuencia_canastas": 1193,
+      "soporte": 0.21782
+    },
+    {
+      "item": "Acetaminofén",
+      "frecuencia_canastas": 866,
+      "soporte": 0.158116
+    },
+    {
+      "item": "Pañuelos desechables",
+      "frecuencia_canastas": 716,
+      "soporte": 0.130729
+    },
+    {
+      "item": "Vitamina C",
+      "frecuencia_canastas": 624,
+      "soporte": 0.113931
+    },
+    {
+      "item": "Jarabe para la tos",
+      "frecuencia_canastas": 543,
+      "soporte": 0.099142
+    },
+    {
+      "item": "Ibuprofeno",
+      "frecuencia_canastas": 541,
+      "soporte": 0.098777
+    },
+    {
+      "item": "Suero oral",
+      "frecuencia_canastas": 524,
+      "soporte": 0.095673
+    },
+    {
+      "item": "Metformina",
+      "frecuencia_canastas": 361,
+      "soporte": 0.065912
+    },
+    {
+      "item": "Omeprazol",
+      "frecuencia_canastas": 351,
+      "soporte": 0.064086
+    },
+    {
+      "item": "Loratadina",
+      "frecuencia_canastas": 349,
+      "soporte": 0.063721
+    }
+  ],
+  "sensibilidad_parametros": [
+    {
+      "min_soporte": 0.003,
+      "min_confianza": 0.1,
+      "num_reglas": 9,
+      "hit_rate_reglas": 0.7806,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 8.25,
+      "precision_reglas": 0.1806
+    },
+    {
+      "min_soporte": 0.003,
+      "min_confianza": 0.2,
+      "num_reglas": 9,
+      "hit_rate_reglas": 0.7806,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 8.25,
+      "precision_reglas": 0.1806
+    },
+    {
+      "min_soporte": 0.003,
+      "min_confianza": 0.3,
+      "num_reglas": 8,
+      "hit_rate_reglas": 0.7687,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 6.6,
+      "precision_reglas": 0.1779
+    },
+    {
+      "min_soporte": 0.003,
+      "min_confianza": 0.5,
+      "num_reglas": 6,
+      "hit_rate_reglas": 0.7449,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 3.3,
+      "precision_reglas": 0.1728
+    },
+    {
+      "min_soporte": 0.005,
+      "min_confianza": 0.1,
+      "num_reglas": 8,
+      "hit_rate_reglas": 0.7806,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 8.25,
+      "precision_reglas": 0.1806
+    },
+    {
+      "min_soporte": 0.005,
+      "min_confianza": 0.2,
+      "num_reglas": 8,
+      "hit_rate_reglas": 0.7806,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 8.25,
+      "precision_reglas": 0.1806
+    },
+    {
+      "min_soporte": 0.005,
+      "min_confianza": 0.3,
+      "num_reglas": 7,
+      "hit_rate_reglas": 0.7687,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 6.6,
+      "precision_reglas": 0.1779
+    },
+    {
+      "min_soporte": 0.005,
+      "min_confianza": 0.5,
+      "num_reglas": 5,
+      "hit_rate_reglas": 0.7449,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 3.3,
+      "precision_reglas": 0.1728
+    },
+    {
+      "min_soporte": 0.01,
+      "min_confianza": 0.1,
+      "num_reglas": 8,
+      "hit_rate_reglas": 0.7806,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 8.25,
+      "precision_reglas": 0.1806
+    },
+    {
+      "min_soporte": 0.01,
+      "min_confianza": 0.2,
+      "num_reglas": 8,
+      "hit_rate_reglas": 0.7806,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 8.25,
+      "precision_reglas": 0.1806
+    },
+    {
+      "min_soporte": 0.01,
+      "min_confianza": 0.3,
+      "num_reglas": 7,
+      "hit_rate_reglas": 0.7687,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 6.6,
+      "precision_reglas": 0.1779
+    },
+    {
+      "min_soporte": 0.01,
+      "min_confianza": 0.5,
+      "num_reglas": 5,
+      "hit_rate_reglas": 0.7449,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 3.3,
+      "precision_reglas": 0.1728
+    },
+    {
+      "min_soporte": 0.02,
+      "min_confianza": 0.1,
+      "num_reglas": 8,
+      "hit_rate_reglas": 0.7806,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 8.25,
+      "precision_reglas": 0.1806
+    },
+    {
+      "min_soporte": 0.02,
+      "min_confianza": 0.2,
+      "num_reglas": 8,
+      "hit_rate_reglas": 0.7806,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 8.25,
+      "precision_reglas": 0.1806
+    },
+    {
+      "min_soporte": 0.02,
+      "min_confianza": 0.3,
+      "num_reglas": 7,
+      "hit_rate_reglas": 0.7687,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 6.6,
+      "precision_reglas": 0.1779
+    },
+    {
+      "min_soporte": 0.02,
+      "min_confianza": 0.5,
+      "num_reglas": 5,
+      "hit_rate_reglas": 0.7449,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 3.3,
+      "precision_reglas": 0.1728
+    },
+    {
+      "min_soporte": 0.05,
+      "min_confianza": 0.1,
+      "num_reglas": 4,
+      "hit_rate_reglas": 0.7211,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 0.0,
+      "precision_reglas": 0.1673
+    },
+    {
+      "min_soporte": 0.05,
+      "min_confianza": 0.2,
+      "num_reglas": 4,
+      "hit_rate_reglas": 0.7211,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 0.0,
+      "precision_reglas": 0.1673
+    },
+    {
+      "min_soporte": 0.05,
+      "min_confianza": 0.3,
+      "num_reglas": 4,
+      "hit_rate_reglas": 0.7211,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 0.0,
+      "precision_reglas": 0.1673
+    },
+    {
+      "min_soporte": 0.05,
+      "min_confianza": 0.5,
+      "num_reglas": 3,
+      "hit_rate_reglas": 0.7211,
+      "hit_rate_linea_base": 0.7211,
+      "mejora_relativa_pct": 0.0,
+      "precision_reglas": 0.1673
+    }
+  ],
+  "combos_propuestos": [
+    {
+      "combo_id": 1,
+      "productos": [
+        "Vibranium-C",
+        "Vitamina C"
+      ],
+      "categorias": [
+        "vitaminas",
+        "vitaminas"
+      ],
+      "tipo_accion": "Combo promocional en mostrador",
+      "soporte": 0.02623,
+      "confianza": 0.761905,
+      "lift": 6.875176,
+      "precio_individual_total_q": 83.0,
+      "costo_total_q": 37.0,
+      "margen_base_q": 46.0,
+      "margen_base_pct": 55.42,
+      "descuento_sugerido_pct": 10.0,
+      "precio_combo_sugerido_q": 74.7,
+      "margen_combo_q": 37.7,
+      "margen_combo_pct": 50.47,
+      "requiere_receta": false,
+      "disponible": true,
+      "justificacion": "Asociación con lift=6.88 (se compran juntos 6.88x más que por azar), confianza=76.2% y soporte=2.62%. Margen conjunto base de Q46.00 (55.4%), permitiendo un descuento de 10.0% conservando Q37.70 (50.5%) de margen. Ambos productos son de venta libre y tienen existencias actuales."
+    },
+    {
+      "combo_id": 2,
+      "productos": [
+        "Multiversina",
+        "Suero oral"
+      ],
+      "categorias": [
+        "gastrointestinal",
+        "gastrointestinal"
+      ],
+      "tipo_accion": "Combo promocional en mostrador",
+      "soporte": 0.029836,
+      "confianza": 0.758333,
+      "lift": 8.044928,
+      "precio_individual_total_q": 34.0,
+      "costo_total_q": 12.5,
+      "margen_base_q": 21.5,
+      "margen_base_pct": 63.24,
+      "descuento_sugerido_pct": 10.0,
+      "precio_combo_sugerido_q": 30.6,
+      "margen_combo_q": 18.1,
+      "margen_combo_pct": 59.15,
+      "requiere_receta": false,
+      "disponible": true,
+      "justificacion": "Asociación con lift=8.04 (se compran juntos 8.04x más que por azar), confianza=75.8% y soporte=2.98%. Margen conjunto base de Q21.50 (63.2%), permitiendo un descuento de 10.0% conservando Q18.10 (59.1%) de margen. Ambos productos son de venta libre y tienen existencias actuales."
+    },
+    {
+      "combo_id": 3,
+      "productos": [
+        "Antigripal",
+        "Jarabe para la tos"
+      ],
+      "categorias": [
+        "antigripal",
+        "antigripal"
+      ],
+      "tipo_accion": "Combo promocional en mostrador",
+      "soporte": 0.089836,
+      "confianza": 0.404727,
+      "lift": 4.094251,
+      "precio_individual_total_q": 80.0,
+      "costo_total_q": 38.0,
+      "margen_base_q": 42.0,
+      "margen_base_pct": 52.5,
+      "descuento_sugerido_pct": 10.0,
+      "precio_combo_sugerido_q": 72.0,
+      "margen_combo_q": 34.0,
+      "margen_combo_pct": 47.22,
+      "requiere_receta": false,
+      "disponible": true,
+      "justificacion": "Asociación con lift=4.09 (se compran juntos 4.09x más que por azar), confianza=40.5% y soporte=8.98%. Margen conjunto base de Q42.00 (52.5%), permitiendo un descuento de 10.0% conservando Q34.00 (47.2%) de margen. Ambos productos son de venta libre y tienen existencias actuales."
+    },
+    {
+      "combo_id": 4,
+      "productos": [
+        "Pañuelos desechables",
+        "Antigripal"
+      ],
+      "categorias": [
+        "cuidado personal",
+        "antigripal"
+      ],
+      "tipo_accion": "Acomodo cruzado en anaquel (cross-merchandising) + combo",
+      "soporte": 0.128197,
+      "confianza": 0.945586,
+      "lift": 4.260028,
+      "precio_individual_total_q": 49.0,
+      "costo_total_q": 22.0,
+      "margen_base_q": 27.0,
+      "margen_base_pct": 55.1,
+      "descuento_sugerido_pct": 10.0,
+      "precio_combo_sugerido_q": 44.1,
+      "margen_combo_q": 22.1,
+      "margen_combo_pct": 50.11,
+      "requiere_receta": false,
+      "disponible": true,
+      "justificacion": "Asociación con lift=4.26 (se compran juntos 4.26x más que por azar), confianza=94.6% y soporte=12.82%. Margen conjunto base de Q27.00 (55.1%), permitiendo un descuento de 10.0% conservando Q22.10 (50.1%) de margen. Ambos productos son de venta libre y tienen existencias actuales."
+    }
+  ],
+  "regla_sorprendente": {
+    "antecedentes": [
+      "Pañuelos desechables"
+    ],
+    "consecuentes": [
+      "Antigripal"
+    ],
+    "categorias": [
+      "cuidado personal",
+      "antigripal"
+    ],
+    "soporte": 0.128197,
+    "confianza": 0.945586,
+    "lift": 4.260028,
+    "tipo": "co-compra_entre_categorias_distintas",
+    "explicacion": "Aunque 'Pañuelos desechables' (categoría cuidado personal) y 'Antigripal' (categoría antigripal) pertenecen a categorías distintas del catálogo, muestran un lift de 4.26 y confianza de 94.6%. Esto indica compra complementaria por ocasión de uso (mismo episodio del cliente) más que sustitución dentro de la misma categoría. Evidencia en datos: Se registraron 782 ventas conjuntas en total; el mes con mayor concentración fue 2026-11 con 64 ventas (8.2% del total).",
+    "evidencia_tablas": [
+      "Se registraron 782 ventas conjuntas en total; el mes con mayor concentración fue 2026-11 con 64 ventas (8.2% del total)."
+    ]
+  }
+}
