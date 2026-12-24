@@ -103,7 +103,7 @@ def _descubrir_nombre_vista(datos_vistas: Any) -> str:
             if _IDENTIFICADOR_SQL_RE.match(c):
                 return c
 
-    return os.environ.get("BD_INVENTARIO_VISTA", "v_inventario_farmaceutico")
+    return os.environ.get("BD_INVENTARIO_VISTA", "v_inventario_actual")
 
 
 def _detectar_columnas(datos_desc: Any) -> tuple[str, str, str, str | None]:

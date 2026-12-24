@@ -1,0 +1,22 @@
+# Servidor 4 · Base de datos (MCP). Corre en la computadora del integrante 2, junto a la base
+# de la farmacia (base_datos_p2/farmacia/docker-compose.yml, puerto 5433 del anfitrión).
+#   docker compose up -d --build
+services:
+  servidor_bd:
+    build: .
+    container_name: robotin_servidor_bd
+    ports:
+      - "8004:8004"
+    environment:
+      PORT: "8004"
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET en su .env}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost,http://127.0.0.1,http://localhost:6274,http://127.0.0.1:6274}
+      FARMACIA_DB_HOST: host.docker.internal
+      FARMACIA_DB_PORT: "5433"
+      FARMACIA_DB_NAME: farmacia
+      DB_CLIENTE_PASS: ${DB_CLIENTE_PASS:-cliente_dev_pass}
+      DB_FARMACEUTICO_PASS: ${DB_FARMACEUTICO_PASS:-farmaceutico_dev_pass}
+      DB_GERENTE_PASS: ${DB_GERENTE_PASS:-gerente_dev_pass}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
