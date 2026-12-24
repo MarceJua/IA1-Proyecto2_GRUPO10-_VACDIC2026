@@ -185,29 +185,11 @@ jobs:
       - name: Checkout código
         uses: actions/checkout@v4
 
-      - name: Instalar SWI-Prolog 9.2+ (con soporte janus)
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y software-properties-common
-          sudo add-apt-repository -y ppa:swi-prolog/stable
-          sudo apt-get update
-          sudo apt-get install -y swi-prolog-nox build-essential
-          swipl --version
-
-      - name: Configurar Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-          cache-dependency-path: servidores/medicina/requirements.txt
-
-      - name: Instalar dependencias de Medicina
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r servidores/medicina/requirements.txt
+      - name: Construir imagen Docker de Medicina (Python 3.11 + SWI-Prolog + janus)
+        run: docker build -t robotin-mcp-medicina:ci servidores/medicina
 
       - name: Ejecutar pruebas MCP de Medicina (pytest + cliente MCP real + JWT 401/403)
-        run: pytest -v servidores/medicina/tests/test_medicina_mcp.py
+        run: docker run --rm robotin-mcp-medicina:ci pytest -v tests/test_medicina_mcp.py
 
   # ---------------------------------------------------------------------------
   # Jobs futuros (conectar conforme se cierren las siguientes HUs)
