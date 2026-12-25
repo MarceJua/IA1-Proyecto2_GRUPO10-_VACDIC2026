@@ -1,0 +1,104 @@
+{
+  "sucursal": {
+    "antes": {
+      "filas": 4,
+      "nulos_totales": 0,
+      "nulos_por_columna": {}
+    },
+    "despues": {
+      "filas": 4,
+      "nulos_totales": 0,
+      "nulos_por_columna": {}
+    },
+    "duplicados_exactos_eliminados": 0,
+    "duplicados_logicos_eliminados": 0,
+    "fechas_corregidas": 0,
+    "fechas_imposibles": 0,
+    "atipicos_tratados": 0,
+    "nombres_normalizados": 0
+  },
+  "producto": {
+    "antes": {
+      "filas": 20,
+      "nulos_totales": 0,
+      "nulos_por_columna": {}
+    },
+    "despues": {
+      "filas": 19,
+      "nulos_totales": 0,
+      "nulos_por_columna": {}
+    },
+    "duplicados_exactos_eliminados": 1,
+    "duplicados_logicos_eliminados": 0,
+    "fechas_corregidas": 0,
+    "fechas_imposibles": 0,
+    "atipicos_tratados": 2,
+    "nombres_normalizados": 8
+  },
+  "cliente": {
+    "antes": {
+      "filas": 124,
+      "nulos_totales": 27,
+      "nulos_por_columna": {
+        "correo": 10,
+        "municipio": 17
+      }
+    },
+    "despues": {
+      "filas": 120,
+      "nulos_totales": 14,
+      "nulos_por_columna": {
+        "fecha_nacimiento": 4,
+        "correo": 10
+      }
+    },
+    "duplicados_exactos_eliminados": 0,
+    "duplicados_logicos_eliminados": 4,
+    "fechas_corregidas": 36,
+    "fechas_imposibles": 4,
+    "atipicos_tratados": 4,
+    "nombres_normalizados": 0
+  },
+  "detalle_venta": {
+    "antes": {
+      "filas": 8942,
+      "nulos_totales": 0,
+      "nulos_por_columna": {}
+    },
+    "despues": {
+      "filas": 8778,
+      "nulos_totales": 0,
+      "nulos_por_columna": {}
+    },
+    "duplicados_exactos_eliminados": 80,
+    "duplicados_logicos_eliminados": 0,
+    "fechas_corregidas": 0,
+    "fechas_imposibles": 0,
+    "atipicos_tratados": 111,
+    "nombres_normalizados": 0
+  },
+  "venta": {
+    "antes": {
+      "filas": 6160,
+      "nulos_totales": 2495,
+      "nulos_por_columna": {
+        "sucursal_id": 53,
+        "cliente_id": 2314,
+        "total": 128
+      }
+    },
+    "despues": {
+      "filas": 6046,
+      "nulos_totales": 2274,
+      "nulos_por_columna": {
+        "cliente_id": 2274
+      }
+    },
+    "duplicados_exactos_eliminados": 60,
+    "duplicados_logicos_eliminados": 0,
+    "fechas_corregidas": 1484,
+    "fechas_imposibles": 0,
+    "atipicos_tratados": 0,
+    "nombres_normalizados": 0
+  }
+}
