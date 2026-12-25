@@ -247,7 +247,7 @@ jobs:
           PYTHONPATH: .
         run: python -m pytest -v fase2/reglas/test_reglas.py
 
-ci-pronostico:
+  ci-pronostico:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout código
