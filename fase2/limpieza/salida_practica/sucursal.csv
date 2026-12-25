@@ -1,0 +1,5 @@
+sucursal_id,nombre,region,fecha_apertura,estado
+1,Zona 1,Metropolitana,2015-03-01,abierta
+2,Zona 10,Metropolitana,2018-07-15,abierta
+3,Quetzaltenango,Occidente,2019-02-01,abierta
+4,Escuintla,Sur,2020-10-01,abierta

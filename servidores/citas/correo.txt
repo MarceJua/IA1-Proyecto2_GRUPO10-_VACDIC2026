@@ -1,0 +1,9 @@
+robotin-citas-sa@gen-lang-client-0058737132.iam.gserviceaccount.com
+
+ID Calendario sucursal zona 7:
+89df565d6cfcc8dc0bad30e91201b030b73aa5976270b7f8d6df2dfb3095bdb6@group.calendar.google.com
+
+ID Calendario sucursal zona 10:
+dd4f296b77158439520cb6049a2e19f3cc114aee7ad7a524e7022410528ca3e8@group.calendar.google.com
+
+token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwicm9sIjoiZmFybWFjZXV0aWNvIiwic3VjdXJzYWxfaWQiOjEsImV4cCI6MTc5ODA3MzM3NX0.H9zGZz6HshBInl5XDWhCdjiymL4271h0od4KH0TaIkQ
