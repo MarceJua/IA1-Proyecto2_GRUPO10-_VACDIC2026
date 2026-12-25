@@ -191,13 +191,27 @@ jobs:
       - name: Ejecutar pruebas MCP de Medicina (pytest + cliente MCP real + JWT 401/403)
         run: docker run --rm robotin-mcp-medicina:ci pytest -v tests/test_medicina_mcp.py
 
+  ci-go-soporte:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: servidores/soporte/go.mod
+          cache-dependency-path: servidores/soporte/go.sum
+
+      - name: Pruebas del servidor de Soporte RAG (go vet + go test)
+        working-directory: servidores/soporte
+        run: |
+          go vet ./...
+          go test -count=1 -v ./...
+
   # ---------------------------------------------------------------------------
   # Jobs futuros (conectar conforme se cierren las siguientes HUs)
   # ---------------------------------------------------------------------------
-  # ci-go-soporte:
-  #   Pruebas y compilación en Go del servidor MCP:
-  #   - servidores/soporte/ (RAG + Ollama + chromem-go)
-  #
   # ci-ts:
   #   Lint, build y pruebas en TypeScript/Node.js para el servidor MCP:
   #   - servidores/marketing/ (ml-kmeans + onnxruntime-node)
