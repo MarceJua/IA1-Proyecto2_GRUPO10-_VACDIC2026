@@ -1,0 +1,31 @@
+services:
+  robotin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: robotin-cliente
+    ports:
+      - "8501:8501"
+    env_file:
+      - path: ../.env
+        required: false
+      - path: .env
+        required: false
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      JWT_SECRET: ${JWT_SECRET:-cambia_este_secreto_compartido_en_equipo}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-30}
+      FARMACIA_DB_URL: ${FARMACIA_DB_URL:-postgresql://robotin_auth:auth_dev_pass@host.docker.internal:5433/farmacia}
+      TAILSCALE_INT1_IP: ${TAILSCALE_INT1_IP:-host.docker.internal}
+      TAILSCALE_INT2_IP: ${TAILSCALE_INT2_IP:-host.docker.internal}
+      TAILSCALE_INT3_IP: ${TAILSCALE_INT3_IP:-host.docker.internal}
+      MCP_TIMEOUT_SECONDS: ${MCP_TIMEOUT_SECONDS:-8}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
