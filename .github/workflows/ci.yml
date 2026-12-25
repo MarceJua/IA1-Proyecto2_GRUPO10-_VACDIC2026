@@ -246,3 +246,26 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m pytest -v fase2/reglas/test_reglas.py
+
+  ci-robotin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: robotin/requirements.txt
+
+      - name: Instalar dependencias de Robotín
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r robotin/requirements.txt
+
+      - name: Ejecutar pruebas unitarias de Robotín (pytest)
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -v robotin/tests/test_robotin.py
