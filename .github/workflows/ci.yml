@@ -212,10 +212,27 @@ jobs:
   # ---------------------------------------------------------------------------
   # Jobs futuros (conectar conforme se cierren las siguientes HUs)
   # ---------------------------------------------------------------------------
-  # ci-ts:
-  #   Lint, build y pruebas en TypeScript/Node.js para el servidor MCP:
-  #   - servidores/marketing/ (ml-kmeans + onnxruntime-node)
-  #
+  ci-marketing:
+    runs-on: ubuntu-latest
+    env:
+      ORT_DISABLE_TELEMETRY: "1"
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: servidores/marketing/package-lock.json
+
+      - name: Compilar y probar el servidor de Marketing
+        working-directory: servidores/marketing
+        run: |
+          npm ci
+          npm run build
+          npm test
 
   ci-abandono:
     runs-on: ubuntu-latest
