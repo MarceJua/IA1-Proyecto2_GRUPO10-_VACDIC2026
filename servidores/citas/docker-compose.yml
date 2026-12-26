@@ -1,0 +1,41 @@
+services:
+  bd_citas:
+    image: postgres:16-alpine
+    container_name: robotin_bd_citas
+    environment:
+      POSTGRES_DB: citas
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${CITAS_ADMIN_PASSWORD:-postgres_dev_pass}
+      TZ: America/Guatemala
+    ports:
+      - "5434:5432"
+    volumes:
+      - ../../bd/citas/citas.sql:/docker-entrypoint-initdb.d/01_citas.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d citas"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  servidor_citas:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: robotin_servidor_citas
+    depends_on:
+      bd_citas:
+        condition: service_healthy
+    env_file:
+      - ../../.env
+    environment:
+      PORT: 8005
+      # Dentro de la red de Docker se conecta al nombre del servicio (bd_citas:5432)
+      CITAS_DB_URL: postgresql://robotin_citas:citas_dev_pass@bd_citas:5432/citas
+      GOOGLE_CREDENTIALS_PATH: /app/credentials.json
+      TZ: America/Guatemala
+    ports:
+      - "8005:8005"
+    volumes:
+      # Monta las credenciales en solo lectura sin copiarlas dentro de la imagen
+      - ./credentials.json:/app/credentials.json:ro
+    restart: unless-stopped
