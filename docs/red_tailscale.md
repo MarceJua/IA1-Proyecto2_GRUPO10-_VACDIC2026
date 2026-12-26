@@ -2,18 +2,18 @@
 
 Esta guía documenta el procedimiento para interconectar las 4 computadoras del **Grupo 10** mediante una red privada virtual (VPN mesh) con **Tailscale**, de modo que **Robotín** (`int4-robotin`) pueda consumir los 5 servidores MCP expuestos sobre **Streamable HTTP (`/mcp`)** y los servicios de base de datos sin exponer puertos al internet público.
 
-> **Seguridad de credenciales:** Nunca incluyas contraseñas, tokens JWT, archivos `.env` ni *Tailscale Auth Keys* reales en este documento ni en ningún archivo versionado del repositorio. Las Auth Keys o invitaciones a la tailnet deben compartirse exclusivamente por un canal privado del grupo y expirar tras el registro.
+> **Seguridad de credenciales:** Nunca incluyas contraseñas, tokens JWT, archivos `.env` ni _Tailscale Auth Keys_ reales en este documento ni en ningún archivo versionado del repositorio. Las Auth Keys o invitaciones a la tailnet deben compartirse exclusivamente por un canal privado del grupo y expirar tras el registro.
 
 ---
 
 ## 1. Tabla de Nodos del Grupo 10
 
-| Hostname Tailscale | Responsable | Servicios / Puertos Expuestos | IP Tailscale | Sistema Operativo | Estado |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `int1-conocimiento` | Rebeca | `:8001` (Medicina MCP), `:8002` (Soporte MCP) | *Pendiente* | *Por definir* | Pendiente |
-| `int2-datos` | Kevin | `:8003` (Marketing MCP), `:8004` (Base de Datos MCP), `:5432` (PostgreSQL Farmacia) | *Pendiente* | *Por definir* | Pendiente |
-| `int3-citas` | Carlos | `:8005` (Citas MCP), `:5432` (PostgreSQL Citas) | *Pendiente* | *Por definir* | Pendiente |
-| `int4-robotin` | Marcelo Juárez | Cliente Robotín (LangGraph + UI) | `100.84.181.81` | Linux | Conectado |
+| Hostname Tailscale  | Responsable    | Servicios / Puertos Expuestos                                                       | IP Tailscale    | Sistema Operativo | Estado    |
+| :------------------ | :------------- | :---------------------------------------------------------------------------------- | :-------------- | :---------------- | :-------- |
+| `int1-conocimiento` | Rebeca         | `:8001` (Medicina MCP), `:8002` (Soporte MCP)                                       | 100.123.124.123 | Windows           | Conectado |
+| `int2-datos`        | Kevin          | `:8003` (Marketing MCP), `:8004` (Base de Datos MCP), `:5432` (PostgreSQL Farmacia) | 100.123.155.88  | Windows           | Conectado |
+| `int3-citas`        | Carlos         | `:8005` (Citas MCP), `:5432` (PostgreSQL Citas)                                     | 100.99.118.112  | Windows           | Conectado |
+| `int4-robotin`      | Marcelo Juárez | Cliente Robotín (LangGraph + UI)                                                    | 100.84.181.81   | Linux             | Conectado |
 
 > **Nota sobre puertos PostgreSQL:** Si el contenedor de PostgreSQL se mapea a un puerto alterno en el host (por ejemplo `5434:5432` en Citas), documenta el puerto efectivo al actualizar esta tabla.
 
@@ -55,6 +55,7 @@ sudo tailscale up --hostname=<hostname-del-nodo>
 El comando imprimirá una URL de autenticación. Ábrela en el navegador e inicia sesión con la cuenta invitada a la tailnet del grupo.
 
 > Si el firewall local (`ufw`) está habilitado, permite tráfico entrante únicamente desde la interfaz `tailscale0`:
+>
 > ```bash
 > sudo ufw allow in on tailscale0
 > ```
