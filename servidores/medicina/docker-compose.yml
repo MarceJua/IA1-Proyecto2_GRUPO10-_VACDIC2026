@@ -1,0 +1,19 @@
+services:
+  medicina:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: robotin-mcp-medicina
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:8001:8001"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8001"
+      JWT_SECRET: "${JWT_SECRET:?Defina JWT_SECRET en su archivo .env local}"
+      TAILSCALE_INT2_IP: "${TAILSCALE_INT2_IP:-host.docker.internal}"
+      BD_MCP_URL: "${BD_MCP_URL:-}"
+      BD_INVENTARIO_VISTA: "${BD_INVENTARIO_VISTA:-}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

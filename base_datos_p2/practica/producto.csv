@@ -1,0 +1,21 @@
+producto_id,nombre,principio_activo,laboratorio,presentacion,categoria,precio_venta,costo,requiere_receta
+1,Aspirina,ácido acetilsalicílico,Bayer,tabletas 500 mg x 20,analgésico,28.00,15.00,0
+2,Ácido acetilsalicílico,ácido acetilsalicílico,Genfar S.A.,tabletas 500 mg x 20,analgésico,12.00,5.00,false
+3,Acetaminofén,paracetamol,Genfar,tabletas 500 mg x 24,analgésico,10.00,4.00,0
+4,Ibuprofeno,ibuprofeno,Pfizer Inc.,tabletas 400 mg x 20,analgésico,0,6.00,0
+5,Antigripal,paracetamol + fenilefrina,Genfar S.A.,sobres x 10,antigripal,35.00,16.00,no
+6,Jarabe para la tos,dextrometorfano,Pfizer Inc.,frasco 120 ml,antigripal,45.00,22.00,false
+7,Pañuelos desechables,no aplica,Genfar,caja x 100,cuidado personal,1400.0,6.00,false
+8,Vitamina C,ácido ascórbico,Genfar,tabletas efervescentes x 10,vitaminas,38.00,17.00,false
+9,Suero oral,sales de rehidratación,GENFAR,sobre 1 L,gastrointestinal,9.00,3.50,0
+10,Omeprazol,omeprazol,PFIZER,cápsulas 20 mg x 14,  GASTROINTESTINAL,40.00,14.00,no
+11,Amoxicilina,amoxicilina,Genfar,cápsulas 500 mg x 21,antibiótico,55.00,20.00,sí
+12,Loratadina,loratadina,GENFAR,tabletas 10 mg x 10,antialérgico,16.00,6.00,no
+13,Metformina,metformina,Pfizer Inc.,tabletas 850 mg x 30,crónicos,35.00,12.00,1
+14,Bloqueador solar,no aplica,Pfizer,tubo 120 ml,cuidado personal,120.00,60.00,no
+15,Suero Antigamma,gammaglobulina estabilizada,Stark Industries Farma,ampolla 10 ml,especialidades,250.00,120.00,true
+16,Simbiolax,resonador sónico oral,Oscorp,cápsulas x 10,especialidades,180.00,80.00,1
+17,Vibranium-C,ácido ascórbico + vibranio,Laboratorios Wakanda,tabletas efervescentes x 10,vitaminas,45.00,20.00,no
+18,Multiversina,dimenhidrinato,Stark Industries Farma,tabletas 50 mg x 12,gastrointestinal,25.00,9.00,0
+19,Latverina,antídoto de Latveria,Farmacéutica de Latveria,tabletas x 7,especialidades,300.00,140.00,1
+5,Antigripal,paracetamol + fenilefrina,Genfar S.A.,sobres x 10,antigripal,35.00,16.00,no

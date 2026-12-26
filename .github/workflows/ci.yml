@@ -20,3 +20,289 @@ jobs:
             exit 1
           fi
           echo "Estructura y seguridad básica verificadas."
+
+  ci-limpieza:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: fase2/limpieza/requirements.txt
+
+      - name: Instalar dependencias de limpieza
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r fase2/limpieza/requirements.txt pytest
+
+      - name: Ejecutar pruebas unitarias de limpieza
+        env:
+          PYTHONPATH: .
+        run: pytest -v fase2/limpieza/test_limpieza.py
+
+  ci-permisos-citas:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: citas
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_dev_pass
+          TZ: America/Guatemala
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d citas"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Inicializar base de datos de citas (esquema base y RLS)
+        env:
+          PGPASSWORD: postgres_dev_pass
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y postgresql-client
+          fi
+          psql -h localhost -p 5434 -U postgres -d citas -v ON_ERROR_STOP=1 -f base_datos_p2/citas/01_esquema.sql
+          psql -h localhost -p 5434 -U postgres -d citas -v ON_ERROR_STOP=1 -f base_datos_p2/citas/02_datos_ejemplo.sql
+          psql -h localhost -p 5434 -U postgres -d citas -v ON_ERROR_STOP=1 -f base_datos_p2/citas/03_verificar.sql
+          psql -h localhost -p 5434 -U postgres -d citas -v ON_ERROR_STOP=1 -f bd/citas/citas.sql
+
+      - name: Instalar dependencias de pruebas RLS
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest "psycopg[binary]"
+
+      - name: Ejecutar pruebas de permisos RLS y exclusión de citas
+        env:
+          CITAS_TEST_DB_URL: postgresql://robotin_citas:citas_dev_pass@localhost:5434/citas
+        run: pytest -v bd/citas/test_citas_rls.py
+
+  ci-permisos-farmacia:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: farmacia
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_dev_pass
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d farmacia"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Inicializar base de la farmacia y roles.sql
+        env:
+          PGPASSWORD: postgres_dev_pass
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y postgresql-client
+          fi
+          for f in base_datos_p2/farmacia/01_esquema.sql base_datos_p2/farmacia/02_datos_ejemplo.sql base_datos_p2/farmacia/03_verificar.sql bd/farmacia/roles.sql; do
+            psql -h localhost -p 5433 -U postgres -d farmacia -v ON_ERROR_STOP=1 -f "$f"
+          done
+
+      - name: Instalar dependencias de pruebas de permisos
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest "psycopg[binary]"
+
+      - name: Ejecutar pruebas de permisos por rol
+        run: pytest -v bd/farmacia/test_roles.py
+
+  ci-base-datos-go:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: farmacia
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_dev_pass
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d farmacia"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: servidores/base_datos/go.mod
+          cache-dependency-path: servidores/base_datos/go.sum
+
+      - name: Inicializar base de la farmacia y roles.sql
+        env:
+          PGPASSWORD: postgres_dev_pass
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y postgresql-client
+          fi
+          for f in base_datos_p2/farmacia/01_esquema.sql base_datos_p2/farmacia/02_datos_ejemplo.sql bd/farmacia/roles.sql; do
+            psql -h localhost -p 5433 -U postgres -d farmacia -v ON_ERROR_STOP=1 -f "$f"
+          done
+
+      - name: Pruebas del servidor de base de datos (go vet + go test)
+        working-directory: servidores/base_datos
+        run: |
+          go vet ./...
+          go test -count=1 -v ./...
+
+  ci-medicina:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Construir imagen Docker de Medicina (Python 3.11 + SWI-Prolog + janus)
+        run: docker build -t robotin-mcp-medicina:ci servidores/medicina
+
+      - name: Ejecutar pruebas MCP de Medicina (pytest + cliente MCP real + JWT 401/403)
+        run: docker run --rm robotin-mcp-medicina:ci pytest -v tests/test_medicina_mcp.py
+
+  ci-go-soporte:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: servidores/soporte/go.mod
+          cache-dependency-path: servidores/soporte/go.sum
+
+      - name: Pruebas del servidor de Soporte RAG (go vet + go test)
+        working-directory: servidores/soporte
+        run: |
+          go vet ./...
+          go test -count=1 -v ./...
+
+  # ---------------------------------------------------------------------------
+  # Jobs futuros (conectar conforme se cierren las siguientes HUs)
+  # ---------------------------------------------------------------------------
+  # ci-ts:
+  #   Lint, build y pruebas en TypeScript/Node.js para el servidor MCP:
+  #   - servidores/marketing/ (ml-kmeans + onnxruntime-node)
+  #
+
+  ci-abandono:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: fase2/abandono/requirements.txt
+
+      - name: Instalar dependencias del clasificador
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r fase2/abandono/requirements.txt pytest
+
+      - name: Ejecutar pruebas del clasificador de abandono
+        run: python -m pytest -v fase2/abandono/test_abandono.py
+
+  ci-reglas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: fase2/reglas/requirements.txt
+
+      - name: Instalar dependencias de reglas de asociación
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r fase2/reglas/requirements.txt
+
+      - name: Ejecutar pruebas de reglas de asociación (pytest)
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -v fase2/reglas/test_reglas.py
+
+  ci-pronostico:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: fase2/pronostico/requirements.txt
+
+      - name: Instalar dependencias de pronóstico
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r fase2/pronostico/requirements.txt pytest
+
+      - name: Ejecutar pruebas de pronóstico y quiebres (pytest)
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -v fase2/pronostico/test_pronostico.py
+
+  ci-robotin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: robotin/requirements.txt
+
+      - name: Instalar dependencias de Robotín
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r robotin/requirements.txt
+
+      - name: Ejecutar pruebas unitarias de Robotín (pytest)
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -v robotin/tests/test_robotin.py

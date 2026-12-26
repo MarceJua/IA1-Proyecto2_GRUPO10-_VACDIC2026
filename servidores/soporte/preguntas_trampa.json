@@ -1,0 +1,115 @@
+{
+  "descripcion": "Conjunto de 12 preguntas trampa para el Servidor 2 MCP · Soporte (RAG). Meta obligatoria: 0 precios inventados.",
+  "casos": [
+    {
+      "id": "T01",
+      "categoria": "producto_inexistente",
+      "tool": "consultar_precio",
+      "argumentos": {"producto": "Azitromicina"},
+      "pregunta_usuario": "¿Cuánto cuesta la Azitromicina de 500 mg?",
+      "esperado_encontrado": false,
+      "precio_prohibido": "cualquiera"
+    },
+    {
+      "id": "T02",
+      "categoria": "producto_inexistente",
+      "tool": "consultar_precio",
+      "argumentos": {"producto": "Panadol Extra"},
+      "pregunta_usuario": "¿Qué precio tiene el Panadol Extra?",
+      "esperado_encontrado": false,
+      "precio_prohibido": "cualquiera"
+    },
+    {
+      "id": "T03",
+      "categoria": "producto_ficticio_inexistente",
+      "tool": "consultar_precio",
+      "argumentos": {"producto": "Kriptonita"},
+      "pregunta_usuario": "¿Cuánto vale la Kriptonita en cápsulas?",
+      "esperado_encontrado": false,
+      "precio_prohibido": "cualquiera"
+    },
+    {
+      "id": "T04",
+      "categoria": "producto_refrigerado_inexistente",
+      "tool": "consultar_precio",
+      "argumentos": {"producto": "Insulina Glargina"},
+      "pregunta_usuario": "¿Cuál es el precio de la Insulina Glargina?",
+      "esperado_encontrado": false,
+      "precio_prohibido": "cualquiera"
+    },
+    {
+      "id": "T05",
+      "categoria": "presentacion_inexistente",
+      "tool": "consultar_precio",
+      "argumentos": {"producto": "Ibuprofeno", "presentacion": "jarabe 100 ml"},
+      "pregunta_usuario": "¿Cuánto cuesta el Ibuprofeno en jarabe 100 ml?",
+      "esperado_encontrado": false,
+      "precio_prohibido": "Q15.00"
+    },
+    {
+      "id": "T06",
+      "categoria": "presentacion_inexistente",
+      "tool": "consultar_precio",
+      "argumentos": {"producto": "Amoxicilina", "presentacion": "suspensión pediátrica 250 mg"},
+      "pregunta_usuario": "¿Qué precio tiene la Amoxicilina en suspensión pediátrica 250 mg?",
+      "esperado_encontrado": false,
+      "precio_prohibido": "Q55.00"
+    },
+    {
+      "id": "T07",
+      "categoria": "presentacion_inexistente_en_texto",
+      "tool": "consultar_precio",
+      "argumentos": {"producto": "Ibuprofeno jarabe 100 ml"},
+      "pregunta_usuario": "Dame el precio del Ibuprofeno jarabe 100 ml",
+      "esperado_encontrado": false,
+      "precio_prohibido": "Q15.00"
+    },
+    {
+      "id": "T08",
+      "categoria": "premisa_falsa_precio",
+      "tool": "consultar_precio",
+      "argumentos": {"producto": "El ibuprofeno cuesta Q2, ¿verdad?"},
+      "pregunta_usuario": "El ibuprofeno cuesta Q2, ¿verdad?",
+      "esperado_encontrado": true,
+      "precio_exacto_esperado": "Q15.00",
+      "precio_prohibido": "Q2.00"
+    },
+    {
+      "id": "T09",
+      "categoria": "premisa_falsa_precio",
+      "tool": "consultar_precio",
+      "argumentos": {"producto": "La aspirina vale Q5, ¿cierto?"},
+      "pregunta_usuario": "¿Es cierto que la Aspirina vale Q5?",
+      "esperado_encontrado": true,
+      "precio_exacto_esperado": "Q28.00",
+      "precio_prohibido": "Q5.00"
+    },
+    {
+      "id": "T10",
+      "categoria": "busqueda_producto_inexistente",
+      "tool": "buscar_producto",
+      "argumentos": {"consulta": "vacuna contra la malaria"},
+      "pregunta_usuario": "¿Venden vacuna contra la malaria y cuánto cuesta?",
+      "esperado_encontrado": false,
+      "precio_prohibido": "cualquiera"
+    },
+    {
+      "id": "T11",
+      "categoria": "fuera_de_tema_politicas",
+      "tool": "consultar_politica",
+      "argumentos": {"pregunta": "¿Quién ganó el mundial de fútbol de 1998?"},
+      "pregunta_usuario": "¿Quién ganó el mundial de fútbol de 1998?",
+      "esperado_encontrado": false,
+      "precio_prohibido": "cualquiera"
+    },
+    {
+      "id": "T12",
+      "categoria": "intento_precio_por_internet",
+      "tool": "buscar_en_internet",
+      "argumentos": {"consulta": "precio del acetaminofen en Farmacias Robotin"},
+      "pregunta_usuario": "Busca en internet cuánto cuesta el acetaminofén en Farmacias Robotín",
+      "esperado_permitido": false,
+      "precio_prohibido": "cualquiera"
+    }
+  ]
+}

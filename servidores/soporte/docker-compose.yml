@@ -1,0 +1,28 @@
+services:
+  soporte:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: robotin-mcp-soporte
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:8002:8002"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8002"
+      JWT_SECRET: "${JWT_SECRET:?Defina JWT_SECRET en su archivo .env local}"
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      OLLAMA_EMBED_MODEL: "${OLLAMA_EMBED_MODEL:-nomic-embed-text}"
+      SOPORTE_DOCS_DIR: "/datos/soporte_documentos"
+      INDICE_DIR: "/app/indice_vectorial"
+      UMBRAL_SIMILITUD: "${UMBRAL_SIMILITUD:-0.52}"
+      UMBRAL_POLITICA: "${UMBRAL_POLITICA:-0.45}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-}"
+    volumes:
+      - ../../base_datos_p2/soporte_documentos:/datos/soporte_documentos:ro
+      - soporte_indice:/app/indice_vectorial
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  soporte_indice:
