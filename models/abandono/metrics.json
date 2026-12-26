@@ -3,7 +3,7 @@
   "archivo_modelo": "modelo_abandono.onnx",
   "entrada": "variables",
   "clasificador": "bosque",
-  "umbral": 0.5,
+  "umbral": 0.65,
   "horizonte_dias": 60,
   "fecha_corte": "2026-10-02",
   "cortes_entrenamiento": [
@@ -66,21 +66,21 @@
     "afiliado_lealtad": 1.0
   },
   "metricas": {
-    "precision": 0.926829268292683,
-    "recall": 0.9047619047619048,
-    "f1": 0.9156626506024096,
-    "roc_auc": 0.9410866910866912,
+    "precision": 0.9736842105263158,
+    "recall": 0.8809523809523809,
+    "f1": 0.925,
+    "roc_auc": 0.9526862026862027,
     "matriz_confusion": [
       [
-        75,
-        3
+        77,
+        1
       ],
       [
-        4,
-        38
+        5,
+        37
       ]
     ],
-    "umbral": 0.5
+    "umbral": 0.65
   },
   "linea_base": {
     "precision": 0.9743589743589743,
@@ -135,21 +135,21 @@
       "umbral": 0.65
     },
     "bosque": {
-      "precision": 0.926829268292683,
-      "recall": 0.9047619047619048,
-      "f1": 0.9156626506024096,
-      "roc_auc": 0.9410866910866912,
+      "precision": 0.9736842105263158,
+      "recall": 0.8809523809523809,
+      "f1": 0.925,
+      "roc_auc": 0.9526862026862027,
       "matriz_confusion": [
         [
-          75,
-          3
+          77,
+          1
         ],
         [
-          4,
-          38
+          5,
+          37
         ]
       ],
-      "umbral": 0.5
+      "umbral": 0.65
     },
     "gradient_boosting": {
       "precision": 0.8125,
@@ -170,26 +170,26 @@
     }
   },
   "importancia": {
-    "recencia_dias": 0.0263,
-    "sucursal_habitual_3": 0.0024,
-    "proporcion_promocion": 0.0021,
-    "sucursal_habitual_2": 0.002,
-    "sucursal_habitual_1": 0.0007,
-    "afiliado_lealtad": 0.0003,
-    "intervalo_medio_dias": 0.0001,
-    "antiguedad_dias": -0.0008,
-    "frecuencia": -0.0009,
-    "ticket_promedio": -0.0009,
-    "proporcion_receta": -0.0017,
-    "num_categorias": -0.0019,
-    "compras_90d": -0.0036,
-    "proporcion_sucursal_habitual": -0.0036,
-    "concentracion_categoria": -0.0041,
-    "tendencia_90d": -0.0043,
-    "monto_90d": -0.0051,
-    "sucursal_habitual_4": -0.0059,
-    "monto_total": -0.0062,
-    "recencia_sobre_intervalo": -0.008
+    "recencia_dias": 0.0549,
+    "intervalo_medio_dias": 0.0084,
+    "frecuencia": 0.0044,
+    "monto_90d": 0.0024,
+    "compras_90d": 0.002,
+    "sucursal_habitual_3": 0.0019,
+    "proporcion_promocion": 0.0018,
+    "tendencia_90d": 0.0018,
+    "antiguedad_dias": 0.0009,
+    "sucursal_habitual_2": 0.0009,
+    "afiliado_lealtad": 0.0008,
+    "ticket_promedio": 0.0007,
+    "sucursal_habitual_4": -0.0004,
+    "num_categorias": -0.0012,
+    "sucursal_habitual_1": -0.0013,
+    "proporcion_sucursal_habitual": -0.0016,
+    "monto_total": -0.0018,
+    "proporcion_receta": -0.002,
+    "recencia_sobre_intervalo": -0.0025,
+    "concentracion_categoria": -0.004
   },
   "margen_por_cliente_q": 141.0,
   "parametros": {

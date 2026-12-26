@@ -1,6 +1,6 @@
 {
   "version_formato": 1,
-  "fecha_generacion": "2026-12-24T07:13:13Z",
+  "fecha_generacion": "2026-12-26T04:34:12Z",
   "fecha_corte": "2026-10-05",
   "algoritmo": "fpgrowth",
   "nivel_canasta": "producto",
@@ -16,7 +16,7 @@
     "top_k": 5,
     "min_combos": 3,
     "descuento_combo_pct": 10.0,
-    "directorio_salida": "/repo/models/reglas"
+    "directorio_salida": "C:\\Users\\CARLOSDLB\\Documents\\IA1-Proyecto2_GRUPO10-_VACDIC2026\\models\\reglas"
   },
   "aviso": "Las recomendaciones de productos relacionados tienen fines comerciales y de apoyo en mostrador; no sustituyen a la tarjeta de Medicina ni el criterio de un profesional de la salud.",
   "reglas_negocio": {

@@ -1,7 +1,7 @@
 {
   "version_formato": 1,
   "archivo_reglas": "reglas.json",
-  "fecha_generacion": "2026-12-24T07:13:13Z",
+  "fecha_generacion": "2026-12-26T04:34:12Z",
   "fecha_corte": "2026-10-05",
   "algoritmo": "fpgrowth",
   "nivel_canasta": "producto",
@@ -18,7 +18,7 @@
     "top_k": 5,
     "min_combos": 3,
     "descuento_combo_pct": 10.0,
-    "directorio_salida": "/repo/models/reglas"
+    "directorio_salida": "C:\\Users\\CARLOSDLB\\Documents\\IA1-Proyecto2_GRUPO10-_VACDIC2026\\models\\reglas"
   },
   "resumen_canastas": {
     "total_canastas": 6100,
