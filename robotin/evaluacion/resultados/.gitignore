@@ -1,0 +1,5 @@
+# Ignorar reportes en vivo (pueden contener datos reales) y bitácoras temporales
+*_vivo.json
+*_vivo.md
+bitacora_*.jsonl
+*.jsonl
