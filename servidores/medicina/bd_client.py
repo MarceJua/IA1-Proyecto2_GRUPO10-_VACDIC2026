@@ -204,8 +204,10 @@ async def consultar_existencias_mcp(
     token = crear_token_servicio(rol="farmaceutico", sub="servicio-medicina")
     headers = {
         "Authorization": f"Bearer {token}",
-        "Origin": os.environ.get("MCP_CLIENT_ORIGIN", "http://localhost:8001"),
     }
+    origin_cfg = os.environ.get("MCP_CLIENT_ORIGIN", "").strip()
+    if origin_cfg:
+        headers["Origin"] = origin_cfg
 
     try:
         async with streamablehttp_client(
@@ -235,7 +237,10 @@ async def consultar_existencias_mcp(
                 # 3. Construir SELECT de solo lectura (sin parámetros dinámicos peligrosos)
                 condiciones = [f"LOWER({col_prod}) LIKE LOWER('%{med_sql}%')"]
                 if suc_sql:
-                    condiciones.append(f"LOWER({col_suc}) LIKE LOWER('%{suc_sql}%')")
+                    if suc_sql.isdigit():
+                        condiciones.append(f"sucursal_id = {int(suc_sql)}")
+                    else:
+                        condiciones.append(f"LOWER({col_suc}) LIKE LOWER('%{suc_sql}%')")
                 else:
                     condiciones.append(f"{col_exist} > 0")
 
@@ -266,6 +271,11 @@ async def consultar_existencias_mcp(
                 datos_filas = _parsear_json_o_tabla(_extraer_texto_tool(res_consulta))
                 filas_raw = _extraer_filas(datos_filas)
                 filas_norm = [_normalizar_fila_existencia(f) for f in filas_raw]
+                if sucursal and sucursal.strip():
+                    suc_objetivo = sucursal.strip().lower()
+                    exactas = [f for f in filas_norm if f["sucursal"].strip().lower() == suc_objetivo]
+                    if exactas:
+                        filas_norm = exactas
 
                 return {
                     "ok": True,
