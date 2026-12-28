@@ -1,0 +1,18 @@
+# Servidor 3 · Marketing (MCP). Necesita el servidor de Base de datos en :8004.
+#   docker compose up -d --build
+services:
+  servidor_marketing:
+    build: .
+    container_name: robotin_servidor_marketing
+    ports:
+      - "8003:8003"
+    environment:
+      PORT: "8003"
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET en su .env}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost,http://127.0.0.1,http://localhost:6274,http://127.0.0.1:6274}
+      BD_MCP_URL: ${BD_MCP_URL:-http://host.docker.internal:8004/mcp}
+    volumes:
+      - ../../models:/app/models:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
