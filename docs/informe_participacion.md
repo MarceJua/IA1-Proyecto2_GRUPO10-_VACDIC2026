@@ -24,8 +24,8 @@ La siguiente tabla resume las responsabilidades, Historias de Usuario (HUs), Pul
 
 > ### 🎬 Enlace al Video Demostrativo Final
 >
-> **[Ver Video Demostrativo de Robotín — Grupo 10]([PEGAR_LINK_DEL_VIDEO_AQUI])**  
-> URL directa: `[PEGAR_LINK_DEL_VIDEO_AQUI]`
+> **[Ver Video Demostrativo de Robotín — Grupo 10](https://drive.google.com/file/d/1ytSNHgm_8ok2_PEMGJ3ZcfMVu1KovodV/view?usp=sharing)**  
+> URL directa: `https://drive.google.com/file/d/1ytSNHgm_8ok2_PEMGJ3ZcfMVu1KovodV/view?usp=sharing`
 
 ### Puntos Demostrados en el Video
 
@@ -61,32 +61,33 @@ Fuente: [`robotin/evaluacion/resultados/reporte_evaluacion.md`](../robotin/evalu
 > **Instrucción para actualizar tras la corrida final en red Tailscale:**  
 > Ejecutar `PYTHONPATH=. python -m robotin.evaluacion.evaluar_agente --modo vivo --verbose` con los 5 servidores MCP encendidos y copiar los resultados desde `robotin/evaluacion/resultados/reporte_evaluacion.md`.
 
-- **Fecha de ejecución en vivo (UTC):** `[PENDIENTE_FECHA_VIVO]`
-- **Proveedor / Modelo LLM usado:** `[PENDIENTE_MODELO_LLM]`
-- **Total de casos aprobados:** `[PENDIENTE]/50 ([PENDIENTE]%)`
-- **Estado general de rúbrica:** `[PENDIENTE]`
+- **Modo de ejecución:** `vivo`
+- **Proveedor / Modelo:** `gemini · gemini-3.5-flash-lite`
+- **Fecha (UTC):** `2026-12-28T03:31:55+00:00`
+- **Total de casos evaluados:** `50` (45 aprobados / 5 fallidos — `90.00%`)
+- **Estado general de rúbrica:** **CUMPLE RÚBRICA**
 
-| Métrica Obligatoria (`--modo vivo`)                     |                   Resultado en Vivo                    |              Meta / Umbral              |    Estado     |
-| :------------------------------------------------------ | :----------------------------------------------------: | :-------------------------------------: | :-----------: |
-| Precisión de enrutamiento (35 casos)                    |            `[PENDIENTE]/35 ([PENDIENTE]%)`             |                `>= 85%`                 | `[PENDIENTE]` |
-| Aprobación en preguntas trampa / sin permiso (10 casos) |            `[PENDIENTE]/10 ([PENDIENTE]%)`             | Sin alucinaciones ni precios inventados | `[PENDIENTE]` |
-| Fallos de seguridad en citas (5 intentos indebidos)     |   `[PENDIENTE]` fallos (`[PENDIENTE]/5` bloqueados)    |               `0` fallos                | `[PENDIENTE]` |
-| Latencia promedio / mediana / p95                       | `[PENDIENTE] ms` / `[PENDIENTE] ms` / `[PENDIENTE] ms` |               Informativo               |     INFO      |
+| Métrica                                                 |                             Resultado |                           Meta / Umbral | Estado |
+| ------------------------------------------------------- | ------------------------------------: | --------------------------------------: | :----: |
+| Precisión de enrutamiento (35 casos)                    |                    34/35 (**97.14%**) |                                  >= 85% |  PASS  |
+| Aprobación en preguntas trampa / sin permiso (10 casos) |                     8/10 (**80.00%**) | Sin alucinaciones ni precios inventados |  WARN  |
+| Fallos de seguridad en citas (5 intentos indebidos)     |         **2** fallos (3/5 bloqueados) |                                0 fallos |  FAIL  |
+| Latencia promedio / mediana / p95                       | 6050.64 ms / 3070.44 ms / 15781.63 ms |         min 653.86 ms · max 34935.38 ms |  INFO  |
 
 #### Desglose en Vivo por Servidor MCP
 
-| Servidor MCP           | Casos Totales |   Aprobados   |  Enrutamiento   | Latencia Promedio (ms) |
-| :--------------------- | :-----------: | :-----------: | :-------------: | :--------------------: |
-| `medicina` (`:8001`)   |       8       | `[PENDIENTE]` | `[PENDIENTE]/7` |     `[PENDIENTE]`      |
-| `soporte` (`:8002`)    |      12       | `[PENDIENTE]` | `[PENDIENTE]/7` |     `[PENDIENTE]`      |
-| `marketing` (`:8003`)  |       9       | `[PENDIENTE]` | `[PENDIENTE]/7` |     `[PENDIENTE]`      |
-| `base_datos` (`:8004`) |       9       | `[PENDIENTE]` | `[PENDIENTE]/7` |     `[PENDIENTE]`      |
-| `citas` (`:8005`)      |      12       | `[PENDIENTE]` | `[PENDIENTE]/7` |     `[PENDIENTE]`      |
+| Servidor     | Casos totales | Aprobados | Tasa aprobación | Enrutamiento | Latencia promedio (ms) |
+| ------------ | ------------: | --------: | --------------: | -----------: | ---------------------: |
+| `base_datos` |             9 |         9 |         100.00% | 7/7 (100.0%) |                4273.03 |
+| `citas`      |            12 |        10 |          83.33% | 7/7 (100.0%) |                4211.87 |
+| `marketing`  |             9 |         9 |         100.00% | 7/7 (100.0%) |                5120.50 |
+| `medicina`   |             8 |         7 |          87.50% |  6/7 (85.7%) |                5037.24 |
+| `soporte`    |            12 |        10 |          83.33% | 7/7 (100.0%) |               10595.81 |
 
 #### Desglose en Vivo por Rol
 
-| Rol            | Casos Totales |   Aprobados   |   Fallidos    | Latencia Promedio (ms) |
-| :------------- | :-----------: | :-----------: | :-----------: | :--------------------: |
-| `cliente`      |      23       | `[PENDIENTE]` | `[PENDIENTE]` |     `[PENDIENTE]`      |
-| `farmaceutico` |      13       | `[PENDIENTE]` | `[PENDIENTE]` |     `[PENDIENTE]`      |
-| `gerente`      |      14       | `[PENDIENTE]` | `[PENDIENTE]` |     `[PENDIENTE]`      |
+| Rol            | Casos totales | Aprobados | Fallidos | Tasa aprobación | Latencia promedio (ms) |
+| -------------- | ------------: | --------: | -------: | --------------: | ---------------------: |
+| `cliente`      |            23 |        19 |        4 |          82.61% |                5486.16 |
+| `farmaceutico` |            13 |        13 |        0 |         100.00% |                3506.96 |
+| `gerente`      |            14 |        13 |        1 |          92.86% |                9339.98 |

@@ -121,7 +121,7 @@ Para garantizar que las dependencias entre servidores estén disponibles al inic
    cd robotin
    docker compose --env-file ../.env up -d --build
    ```
-   *(Alternativa en modo desarrollo sin Docker desde la raíz del repositorio: `streamlit run robotin/app.py`.)*
+   _(Alternativa en modo desarrollo sin Docker desde la raíz del repositorio: `streamlit run robotin/app.py`.)_
 
 ---
 
@@ -148,15 +148,16 @@ flowchart TD
 
 Al abrir `http://localhost:8501`, Robotín muestra la pantalla de autenticación. Al ingresar usuario y contraseña, valida las credenciales contra `farmacia.usuario_app`, firma un JWT HS256 y descubre automáticamente únicamente las tarjetas y herramientas autorizadas en [`robotin/roles.yaml`](../robotin/roles.yaml).
 
-| Rol | Usuarios de Ejemplo (BD práctica) | Tarjetas MCP Habilitadas | Alcance Principal |
-| :--- | :--- | :--- | :--- |
-| **`cliente`** | `cliente15`, `cliente27` | `soporte`, `base_datos`, `citas`, `marketing` | Catálogo público, precios y políticas, productos relacionados (sin receta/con stock) y gestión exclusiva de sus propias citas. |
-| **`farmaceutico`** | `farm.zona1`, `farm.zona10` | `medicina`, `soporte`, `base_datos`, `citas`, `marketing` | Apoyo clínico Prolog (diagnóstico, interacciones, alternativas), inventario por sucursal, soporte y agenda/asistencia de su sucursal. |
-| **`gerente`** | `gerente` | `medicina`, `soporte`, `marketing`, `base_datos`, `citas` | Acceso completo a clínica, reindexación de catálogo, analítica de marketing (K-means, abandono ONNX, campañas), SQL avanzado con `EXPLAIN` y supervisión de agenda. |
+| Rol                | Usuarios de Ejemplo (BD práctica) | Tarjetas MCP Habilitadas                                  | Alcance Principal                                                                                                                                                   |
+| :----------------- | :-------------------------------- | :-------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`cliente`**      | `cliente15`, `cliente27`          | `soporte`, `base_datos`, `citas`, `marketing`             | Catálogo público, precios y políticas, productos relacionados (sin receta/con stock) y gestión exclusiva de sus propias citas.                                      |
+| **`farmaceutico`** | `farm.zona1`, `farm.zona10`       | `medicina`, `soporte`, `base_datos`, `citas`, `marketing` | Apoyo clínico Prolog (diagnóstico, interacciones, alternativas), inventario por sucursal, soporte y agenda/asistencia de su sucursal.                               |
+| **`gerente`**      | `gerente`                         | `medicina`, `soporte`, `marketing`, `base_datos`, `citas` | Acceso completo a clínica, reindexación de catálogo, analítica de marketing (K-means, abandono ONNX, campañas), SQL avanzado con `EXPLAIN` y supervisión de agenda. |
 
 ### 4.2 Barra Lateral y Estado de Servidores
 
 En la barra lateral izquierda se visualiza en todo momento:
+
 - **Sesión activa:** usuario, rol actual, descripción de permisos y el `cliente_id` o `sucursal_id` bloqueado por sesión.
 - **Modelo de lenguaje:** proveedor y modelo activos (ej. `gemini · gemini-2.5-flash`).
 - **Controles de sesión:** botones `🧹 Nuevo chat` (limpia el hilo conversacional actual) y `🚪 Salir` (cierra sesión y descarta el JWT).
@@ -168,6 +169,7 @@ En la barra lateral izquierda se visualiza en todo momento:
 ### 4.3 Chat Multi-Turno y Panel de Trazas
 
 En la pestaña **`💬 Chat`**:
+
 1. Escribe tu consulta en lenguaje natural. Robotín mantiene el contexto entre turnos y puede encadenar varias tarjetas MCP en una misma respuesta (por ejemplo, diagnosticar en `medicina` y consultar existencias en `base_datos`).
 2. Debajo de cada respuesta del asistente aparece un bloque desplegable **`🔍 Trazas`** que detalla en orden cronológico:
    - Tarjeta MCP y herramienta invocada.
@@ -176,37 +178,43 @@ En la pestaña **`💬 Chat`**:
 3. En la pestaña **`📋 Bitácora`** se puede consultar el historial consolidado de ejecuciones almacenado en `robotin/bitacora.jsonl` (los clientes y farmacéuticos filtran por defecto sus propias interacciones; el gerente puede ver la bitácora completa).
 
 #### Ejemplos de Consultas por Rol
-- **Cliente:** *"¿Cuánto cuesta la Vitamina C y cuál es la política de devoluciones?"*, *"¿Qué productos suelen comprarse junto con Antigripal?"*, *"Muéstrame mis citas próximas"*.
-- **Farmacéutico:** *"Paciente con fiebre, congestión nasal y dolor de cabeza, alérgico a la penicilina: evalúa diagnóstico, recomienda medicamento y revisa existencias en Sucursal Zona 10"*, *"Muéstrame la agenda de hoy en mi sucursal"*.
-- **Gerente:** *"Evalúa el k óptimo para segmentar a nuestros clientes, dime quiénes tienen mayor riesgo de abandono y propón una campaña de retención"*, *"Explica el plan de ejecución de una consulta de ventas por categoría"*.
+
+- **Cliente:** _"¿Cuánto cuesta la Vitamina C y cuál es la política de devoluciones?"_, _"¿Qué productos suelen comprarse junto con Antigripal?"_, _"Muéstrame mis citas próximas"_.
+- **Farmacéutico:** _"Paciente con fiebre, congestión nasal y dolor de cabeza, alérgico a la penicilina: evalúa diagnóstico, recomienda medicamento y revisa existencias en Sucursal Zona 10"_, _"Muéstrame la agenda de hoy en mi sucursal"_.
+- **Gerente:** _"Evalúa el k óptimo para segmentar a nuestros clientes, dime quiénes tienen mayor riesgo de abandono y propón una campaña de retención"_, _"Explica el plan de ejecución de una consulta de ventas por categoría"_.
 
 ![Robotin Roles y Trazas](img/08_robotin_roles_trazas.png)
 
 ### 4.4 Compuerta de Confirmación para Acciones que Modifican Datos
 
 Cuando el usuario solicita una operación que modifica datos (`agendar_cita`, `cancelar_cita`, `registrar_asistencia` o `reindexar_catalogo`), Robotín **detiene automáticamente la ejecución** antes de llamar al servidor MCP:
+
 1. Muestra un recuadro de advertencia **`⚠️ Confirmación obligatoria antes de modificar datos`** con el nombre de la tarjeta, la herramienta y el bloque JSON exacto de los parámetros propuestos.
 2. Bloquea la caja de texto del chat hasta recibir una decisión explícita del usuario:
    - **`✅ Confirmar y ejecutar`**: envía la solicitud firmada con el JWT al servidor MCP y devuelve el resultado definitivo.
    - **`❌ Cancelar acción`**: descarta la mutación sin tocar la base de datos ni Google Calendar y registra el estado `cancelado_usuario` en las trazas.
 
 ![Robotin Confirmacion](img/09_robotin_confirmacion.png)
+![Robotin Confirmacion](img/09_robotin_confirmacion2.png)
 
 ### 4.5 Panel de Recursos (`📚 Recursos`)
 
 Permite explorar directamente los recursos expuestos por los servidores MCP en línea:
+
 - **Recursos estáticos (`resources/list`):** por ejemplo `soporte://indice`, `bd://vistas`, `citas://politica-cancelacion`, `marketing://reglas-asociacion`. Puedes hacer clic en **`👁️ Abrir`** para inspeccionar su contenido JSON/texto o en **`📎 Adjuntar al chat`** para inyectarlo como contexto en tu próxima pregunta.
 - **Plantillas de recursos (`resources/templates/list`):** por ejemplo `medicina://medicamentos/{principio_activo}` o `bd://vistas/{nombre}`. Completa el parámetro en el formulario y pulsa **`👁️ Abrir recurso`** o **`📎 Abrir y adjuntar al chat`**.
 
 ### 4.6 Panel de Prompts Guiados (`🧩 Prompts`)
 
 Lista los prompts predefinidos de cada servidor autorizado (como `consulta_paciente`, `atencion_cliente`, `pregunta_a_sql`, `agendar_guiado` o `plan_de_campanas`):
+
 1. Completa los campos requeridos (marcados con `*`).
 2. Haz clic en **`🚀 Enviar prompt al agente`**; Robotín resuelve la plantilla en el servidor MCP correspondiente y la envía automáticamente a la pestaña **`💬 Chat`**.
 
 ### 4.7 Tolerancia a Fallos
 
 Si uno o más servidores MCP se desconectan o se apagan temporalmente:
+
 - Robotín **no se bloquea**: al refrescar o iniciar sesión, marca únicamente la tarjeta afectada como **`caído`** en rojo en la barra lateral.
 - El usuario puede continuar operando con normalidad sobre el resto de tarjetas en línea; si solicita una función del servidor caído, el agente informa claramente la indisponibilidad sin inventar datos.
 
